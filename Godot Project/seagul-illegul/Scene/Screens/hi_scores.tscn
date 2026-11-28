@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://df1m47ptphyco"]
 
-[ext_resource type="Script" uid="uid://drd8fqxm28gyn" path="res://Scripts/main_menu_screen.gd" id="1_w7u2l"]
 [ext_resource type="Texture2D" uid="uid://cmsnt2vkt5g1j" path="res://Asset/Seagull/Beach.png" id="2_bn0il"]
 [ext_resource type="Script" uid="uid://cryd8ynqbyxvw" path="res://Scripts/UI/button_back.gd" id="3_t4d3t"]
 
@@ -11,7 +10,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_w7u2l")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1662271285]
 layout_mode = 1

@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://bidowl684unll"]
+
+[ext_resource type="Texture2D" uid="uid://cmsnt2vkt5g1j" path="res://Asset/Seagull/Beach.png" id="1_x2y4w"]
+[ext_resource type="Script" uid="uid://cryd8ynqbyxvw" path="res://Scripts/UI/button_back.gd" id="2_vq5xu"]
+
+[node name="credits" type="Control" unique_id=1617697081]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="." unique_id=1662271285]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_x2y4w")
+expand_mode = 1
+
+[node name="PanelContainer" type="Panel" parent="." unique_id=20267975]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.0
+offset_top = -117.5
+offset_right = 148.0
+offset_bottom = 117.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HI_SCORES" type="Label" parent="PanelContainer" unique_id=589977420]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 2.0
+offset_bottom = 51.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "CREDITS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer" type="ColorRect" parent="PanelContainer/HI_SCORES" unique_id=1530725288]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 10.0
+offset_bottom = 175.5
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.43123907, 0.7916788, 0.9805847, 1)
+
+[node name="TextEdit" type="TextEdit" parent="PanelContainer/HI_SCORES/PanelContainer" unique_id=1094174892]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -137.0
+offset_top = -75.25
+offset_right = 139.0
+offset_bottom = 49.75
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 8
+text = "info info info info info info info info info info
+info info info info info info info info info info
+info info info info info info info info info info"
+
+[node name="back" type="Button" parent="PanelContainer/HI_SCORES/PanelContainer" unique_id=639169107]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -22.0
+offset_top = -26.0
+offset_right = 22.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 0
+focus_neighbor_top = NodePath("../2 player")
+focus_neighbor_bottom = NodePath("../1 player")
+theme_override_font_sizes/font_size = 8
+text = "BACK"
+script = ExtResource("2_vq5xu")
+
+[connection signal="pressed" from="PanelContainer/HI_SCORES/PanelContainer/back" to="PanelContainer/HI_SCORES/PanelContainer/back" method="_on_pressed"]
