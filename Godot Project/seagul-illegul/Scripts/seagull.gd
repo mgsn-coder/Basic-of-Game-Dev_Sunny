@@ -23,11 +23,14 @@ https://docs.godotengine.org/en/stable/classes/class_color.html
 In a nut shell: 255 = 1.
 '''
 @export var this_is_player2: bool
-const player2_color: Array[float] = [1.0,0.804,0.329]
+@export var player2_color: Array[float] = [0,0,0]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if this_is_player2:
-		animated_sprite_2d.modulate = Color(player2_color[0],player2_color[1],player2_color[2])
+		var translate_red: = player2_color[0] / 255
+		var translate_green: = player2_color[1] / 255
+		var translate_blue: = player2_color[2] / 255
+		animated_sprite_2d.modulate = Color(translate_red,translate_green,translate_blue)
 	current_speed_x = (SEAGULL.speeds[0] + SEAGULL.speeds[1]) / 2;
 	#ENI Note: using temp_calc to please Godot's "decimal reduction" warning with floating ints
 	var temp_calc = (float(SEAGULL.hungers[0]) + float(SEAGULL.hungers[1])) / 2; # ENi Note: tested if works with randi() % 10 + 1
