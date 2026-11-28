@@ -13,8 +13,21 @@ var altitude_penalty: int = 0;
 
 var level_manager: Node2D = null;
 
+'''
+ENI Note: 
+Sunny wanted a different colored Seagull for player 2.
+However, CanvasItem Modulate in PlayerInput scene changes label colors as well.
+Trying to use this as a workaround.
+Color related documentation:
+https://docs.godotengine.org/en/stable/classes/class_color.html
+In a nut shell: 255 = 1.
+'''
+@export var this_is_player2: bool
+const player2_color: Array[float] = [1.0,0.804,0.329]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if this_is_player2:
+		animated_sprite_2d.modulate = Color(player2_color[0],player2_color[1],player2_color[2])
 	current_speed_x = (SEAGULL.speeds[0] + SEAGULL.speeds[1]) / 2;
 	#ENI Note: using temp_calc to please Godot's "decimal reduction" warning with floating ints
 	var temp_calc = (float(SEAGULL.hungers[0]) + float(SEAGULL.hungers[1])) / 2; # ENi Note: tested if works with randi() % 10 + 1
