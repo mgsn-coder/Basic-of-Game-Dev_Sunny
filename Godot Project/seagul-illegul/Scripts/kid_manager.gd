@@ -1,0 +1,36 @@
+extends Node2D
+
+#Sunny note: create a package of resources (nodes, its child, script)
+@export var kid_template: PackedScene 
+
+
+var tick: int = 10 #Sunny note; when tick hits 0, drone is spawned
+const default_tick: int = 60 #Sunny note; 60 is ever frames
+#const is not able to change
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void: 
+	tick -= 1 #Sunny note: Every frame, tick is reduced by 1
+	if tick <= 0:
+		spawn_kid()
+		tick = default_tick
+
+func spawn_kid():
+	#Sunny note: Build a new copy of a drone
+	var k = kid_template.instantiate() 
+	'''
+	Sunny note: 
+		Random the spawn position(x) of manager's new child
+		Either x = 0, or x = 320 (Array[0,320])
+		By using randi_range(0,1), no decimal numbers
+	'''
+	var edges: Array[float] = [0,320]
+	var index: = randi_range(0,1)
+	k.global_position.x = edges[index]
+	if k.global_position.x >= 150:
+		k.my_direction *= -1
+	k.set_level_manager(get_parent())
+	#Sunny note: drone manager adds the new drone under itself as a child
+	add_child(k)
+	

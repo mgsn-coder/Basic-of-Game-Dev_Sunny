@@ -49,7 +49,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_4fj1g")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"idle",
 "speed": 5.0
 }]
 
@@ -67,7 +67,8 @@ script = ExtResource("2_8f42o")
 sprite_frames = SubResource("SpriteFrames_17613")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.88054544
+frame = 1
+frame_progress = 0.0032478704
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Kid" unique_id=1490647036]
 position = Vector2(-0.5, 0)
@@ -85,7 +86,8 @@ script = ExtResource("4_c12wv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Burger" unique_id=2094745954]
 sprite_frames = SubResource("SpriteFrames_y1hqu")
-frame_progress = 0.5783903
+animation = &"idle"
+autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Burger" unique_id=97664167]
 position = Vector2(0, 1)

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ciud8ivqsbvan"]
+
+[ext_resource type="Script" uid="uid://bp0lamqj8fsyg" path="res://Scripts/kid_manager.gd" id="1_e4624"]
+[ext_resource type="PackedScene" uid="uid://bsl1624aww8r6" path="res://Scene/Objects/kidburger.tscn" id="2_014ap"]
+
+[node name="kid_manager" type="Node2D" unique_id=972725287]
+script = ExtResource("1_e4624")
+kid_template = ExtResource("2_014ap")
