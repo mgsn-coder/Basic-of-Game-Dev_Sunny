@@ -2,7 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://p2dsce3ilfg3" path="res://Asset/Seagull/New Asset/Kid.png" id="1_m8o3v"]
 [ext_resource type="Script" uid="uid://bd2mg7i5jpbf2" path="res://Scripts/kidburger.gd" id="1_vaolq"]
+[ext_resource type="Script" uid="uid://dgglp24r3x57r" path="res://Scripts/kid.gd" id="2_8f42o"]
 [ext_resource type="Texture2D" uid="uid://b5km38if7c14a" path="res://Asset/Seagull/New Asset/Burger.png" id="2_vaolq"]
+[ext_resource type="Script" uid="uid://c6na0nw5yrsc1" path="res://Scripts/burger.gd" id="4_c12wv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nkoyn"]
 atlas = ExtResource("1_m8o3v")
@@ -59,6 +61,7 @@ script = ExtResource("1_vaolq")
 
 [node name="Kid" type="Area2D" parent="." unique_id=249825013]
 collision_mask = 6
+script = ExtResource("2_8f42o")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Kid" unique_id=461585185]
 sprite_frames = SubResource("SpriteFrames_17613")
@@ -78,6 +81,7 @@ collision_mask = 6
 [node name="Burger" type="Area2D" parent="." unique_id=1082204851]
 position = Vector2(12, -9)
 collision_mask = 6
+script = ExtResource("4_c12wv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Burger" unique_id=2094745954]
 sprite_frames = SubResource("SpriteFrames_y1hqu")
@@ -88,3 +92,4 @@ position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_32ndw")
 
 [connection signal="body_entered" from="Kid" to="Kid" method="_on_body_entered"]
+[connection signal="body_entered" from="Burger" to="Burger" method="_on_body_entered"]
