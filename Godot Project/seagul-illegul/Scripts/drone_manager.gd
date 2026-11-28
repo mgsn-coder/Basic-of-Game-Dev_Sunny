@@ -10,7 +10,7 @@ const default_tick: int = 60 #Sunny note; 60 is ever frames
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void: 
+func _process(_delta: float) -> void: 
 	tick -= 1 #Sunny note: Every frame, tick is reduced by 1
 	if tick <= 0:
 		spawn_drone()

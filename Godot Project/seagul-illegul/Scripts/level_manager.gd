@@ -30,7 +30,7 @@ func increase_point(body_name: String, current_point: int = 0):
 func update_points():
 	level_hud.update_points(points)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	update_points()
 	check_player_hunger()
 

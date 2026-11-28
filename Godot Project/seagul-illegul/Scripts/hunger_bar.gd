@@ -16,5 +16,5 @@ func _ready() -> void:
 func update_hungerbar():
 	value = player.current_hunger
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	update_hungerbar()

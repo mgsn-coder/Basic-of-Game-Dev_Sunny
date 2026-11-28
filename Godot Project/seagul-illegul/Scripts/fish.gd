@@ -42,7 +42,7 @@ func despawn_check():
 		visible = false
 		queue_free()
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	move()
 	if my_direction < 0:
 			change_direction()

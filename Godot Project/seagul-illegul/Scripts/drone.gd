@@ -30,11 +30,12 @@ func temp_out():
 	if damaged:
 		my_timeout -= 1
 		if my_timeout <= 0:
-			collision_shape_2d.disabled = false
+			set_collision_mask_value(2, true)
+			set_collision_mask_value(3, true)
 			damaged = false
 			my_timeout = DRONE.time_out
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	move()
 	temp_out()
 
@@ -43,7 +44,16 @@ func _on_body_entered(body: CharacterBody2D) -> void:
 	print("colision Drone detect")
 	print(body.name)
 	body.decrease_hunger(my_damage)
-	collision_shape_2d.disabled = true
+	'''
+	ENI Note:
+		Workaround for the error
+		E 0:00:09:269   drone.gd:46 @ _on_body_entered(): Can't change this state while flushing queries. Use call_deferred() or set_deferred() to change monitoring state instead.
+		  <C++ Error>   Condition "area->get_space() && flushing_queries" is true.
+		  <C++ Source>  modules/godot_physics_2d/godot_physics_server_2d.cpp:354 @ area_set_shape_disabled()
+		  <Stack Trace> drone.gd:46 @ _on_body_entered()
+	'''
+	set_collision_mask_value(2, false)
+	set_collision_mask_value(3, false)
 	damaged = true
 
 #ENI Note: recycled Sunny's enemy script's logic here.

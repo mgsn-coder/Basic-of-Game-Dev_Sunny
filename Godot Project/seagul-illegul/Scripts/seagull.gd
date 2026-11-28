@@ -110,6 +110,6 @@ func change_direction():
 		global_position.x = 1 #TODO: fix this to actually have a size based bouncing
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	move_seagull()
 	change_direction()

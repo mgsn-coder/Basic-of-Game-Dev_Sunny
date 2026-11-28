@@ -47,7 +47,7 @@ func get_input_2P():
 	player_1.control_altitude(input_map_1.y)
 	
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if !player_2.visible:
 		get_input_1P()
 	else:
