@@ -23,6 +23,8 @@ func _init() -> void:
 		my_speed_x = my_point - my_heal
 	#TODO: make a proper sprite sheet for FISH alone so the width can be used
 	global_position.x = randf_range(32, 320-16)
+	if global_position.x >= 160:
+		my_speed_x *= -1
 	#TODO: find a proper way to make the fish to understand the water layer
 	global_position.y = randf_range(150, 175)
 	my_starting_y = global_position.y

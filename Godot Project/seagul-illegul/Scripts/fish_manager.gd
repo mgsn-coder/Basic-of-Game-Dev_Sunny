@@ -3,8 +3,8 @@ extends Node2D
 @export var fish_template: PackedScene
 
 #Sunny note: create a package of resources (nodes, its child, script)
-var tick: int = 6 #Sunny note; when tick hits 0, fish is spawned
-const default_tick: int = 60 #Sunny note; 60 is ever frames
+var tick: int = 30 #Sunny note; when tick hits 0, fish is spawned
+const default_tick: int = 120 #Sunny note; 60 is ever frames
 #const is not able to change
 
 
