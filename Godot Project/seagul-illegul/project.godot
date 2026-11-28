@@ -23,6 +23,7 @@ buses/default_bus_layout="uid://nymipgddgpxq"
 
 GameMaster="*uid://c3rof027whfit"
 Music="*uid://duxc2mov3omiq"
+Sfx="*uid://besuvn8ib6ceq"
 
 [display]
 

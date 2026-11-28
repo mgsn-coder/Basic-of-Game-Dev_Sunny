@@ -41,14 +41,17 @@ func check_player_hunger():
 			print("Player 1 Lose")
 			#Sunny note: make 1P + 2P points global variable
 			GameMaster.inform_previous_points(points,1)
+			Sfx.play_this("Lose")
 			GameMaster.load_new_scene("res://Scene/Screens/2p_game_over.tscn")
 		if player_2.current_hunger <= 0:
 			print("Player 2 Lose")
 			GameMaster.inform_previous_points(points,0)
+			Sfx.play_this("Lose")
 			GameMaster.load_new_scene("res://Scene/Screens/2p_game_over.tscn")
 	else:
 		if player_1.current_hunger <= 0:
 			print("Player Lose")
 			#Sunny note: make 1P + 2P points global variable
 			GameMaster.inform_previous_points(points)
+			Sfx.play_this("Lose")
 			GameMaster.load_new_scene("res://Scene/Screens/1p_game_over.tscn")

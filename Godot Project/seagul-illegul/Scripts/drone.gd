@@ -55,6 +55,7 @@ func _on_body_entered(body: CharacterBody2D) -> void:
 	set_collision_mask_value(2, false)
 	set_collision_mask_value(3, false)
 	damaged = true
+	Sfx.play_this("Hit")
 
 #ENI Note: recycled Sunny's enemy script's logic here.
 func _on_visible_on_screen_enabler_2d_screen_exited() -> void:

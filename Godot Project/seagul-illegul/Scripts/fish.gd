@@ -54,5 +54,6 @@ func _on_body_entered(body: CharacterBody2D) -> void:
 	print(body.name)
 	body.increase_hunger(my_heal)
 	level_manager.increase_point(body.name,my_point)
+	Sfx.play_this("Eat")
 	visible = false
 	queue_free()
