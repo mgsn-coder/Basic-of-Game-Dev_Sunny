@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c30h5n1jnsau2"]
+
+[ext_resource type="Script" uid="uid://c0j7xmve3yw33" path="res://Scripts/drone_manager.gd" id="1_g6y5p"]
+[ext_resource type="PackedScene" uid="uid://dg2iaebfa8h82" path="res://Scene/Objects/drone.tscn" id="2_gyjke"]
+
+[node name="DroneManager" type="Node2D" unique_id=1354806517]
+script = ExtResource("1_g6y5p")
+drone_template = ExtResource("2_gyjke")

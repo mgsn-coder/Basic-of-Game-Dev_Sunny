@@ -2,7 +2,7 @@ extends Node2D
 
 @export var fish_template: PackedScene
 
-
+#Sunny note: create a package of resources (nodes, its child, script)
 var tick: int = 6 #Sunny note; when tick hits 0, fish is spawned
 const default_tick: int = 60 #Sunny note; 60 is ever frames
 #const is not able to change
@@ -16,6 +16,7 @@ func _process(delta: float) -> void:
 		tick = default_tick
 
 func spawn_fish():
+	#Sunny note: Build a new copy of itself and return to root node
 	var f = fish_template.instantiate() #create new fish
 	#Sunny note: Connecting fish with Level manager after the fish is created
 	#Level manager is the parent of fish manager

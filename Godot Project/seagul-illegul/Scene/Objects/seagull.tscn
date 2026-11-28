@@ -35,7 +35,6 @@ motion_mode = 1
 script = ExtResource("1_brub5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=862445514]
-modulate = Color(1, 0.4933334, 0.050000012, 1)
 sprite_frames = SubResource("SpriteFrames_fxwi0")
 animation = &"Idle"
 autoplay = "Idle"

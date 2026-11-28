@@ -1,9 +1,10 @@
 extends Node2D
 
-@export var drone_template: PackedScene
+#Sunny note: create a package of resources (nodes, its child, script)
+@export var drone_template: PackedScene 
 
 
-var tick: int = 6 #Sunny note; when tick hits 0, fish is spawned
+var tick: int = 10 #Sunny note; when tick hits 0, drone is spawned
 const default_tick: int = 60 #Sunny note; 60 is ever frames
 #const is not able to change
 
@@ -16,6 +17,11 @@ func _process(delta: float) -> void:
 		tick = default_tick
 
 func spawn_drone():
-	var d = drone_template.instantiate() #create new fish
+	#Sunny note: Build a new copy of itself and return to root node
+	var d = drone_template.instantiate() 
+	#Sunny note: Connecting drone with Level manager after the drone is created
+	#Level manager is the parent of drone manager
+	d.level_manager = get_parent()
+	#Sunny note: drone manager adds the new drone under itself as a child
 	add_child(d)
-	#Sunny note: add child to itself (FishManager)
+	
