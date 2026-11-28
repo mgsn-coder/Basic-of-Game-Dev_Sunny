@@ -28,9 +28,19 @@ func spawn_kid():
 	var edges: Array[float] = [0,320]
 	var index: = randi_range(0,1)
 	k.global_position.x = edges[index]
-	if k.global_position.x >= 150:
-		k.my_direction *= -1
-	k.set_level_manager(get_parent())
+	if k.global_position.x <= 150:
+		k.my_direction_x *= -1
+		k.global_scale.x *= -1
+	'''
+	ENI Note: 
+	took me 20 minutes of DuckDuckGo'ing without any solution.
+	Then I retried this get_child thing but outside of the _init() function.
+	I would really like to know the order of process to understand
+	why children information does not work in the kidburger script.
+	'''
+	k.kid = k.get_child(0)
+	k.burger = k.get_child(1)
+	k.set_values(get_parent())
 	#Sunny note: drone manager adds the new drone under itself as a child
 	add_child(k)
 	

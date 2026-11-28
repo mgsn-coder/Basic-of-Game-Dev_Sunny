@@ -1,14 +1,10 @@
 extends Area2D
 
 var my_damage: int = 0
-var my_parent: Area2D = null
 
+@onready var my_parent: Node2D = $".."
 @onready var ray_cast_2d: RayCast2D = $RayCast2D
 
-
-func _init() -> void:
-	my_parent = get_parent()
-	my_damage = my_parent.get_damage_value()
 
 func player_detected(body: CharacterBody2D):
 	print(body.name)

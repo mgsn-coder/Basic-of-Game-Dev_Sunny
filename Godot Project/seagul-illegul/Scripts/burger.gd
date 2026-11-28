@@ -2,14 +2,8 @@ extends Area2D
 
 var my_heal: int = 0
 var my_point: int = 0
-var my_parent: Area2D = null
+@onready var my_parent: Node2D = $".."
 var level_manager: Node2D = null
-
-func _init() -> void:
-	my_parent = get_parent()
-	my_heal = my_parent.get_heal_value()
-	my_point = my_parent.get_point_value()
-	
 
 func _on_body_entered(body: Node2D) -> void:
 	print("colision Burger detect")

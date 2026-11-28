@@ -60,6 +60,7 @@ size = Vector2(14, 14)
 script = ExtResource("1_vaolq")
 
 [node name="Kid" type="Area2D" parent="." unique_id=249825013]
+unique_name_in_owner = true
 collision_mask = 6
 script = ExtResource("2_8f42o")
 
@@ -80,6 +81,7 @@ target_position = Vector2(-16, -13)
 collision_mask = 6
 
 [node name="Burger" type="Area2D" parent="." unique_id=1082204851]
+unique_name_in_owner = true
 position = Vector2(12, -9)
 collision_mask = 6
 script = ExtResource("4_c12wv")
