@@ -36,7 +36,6 @@ func _ready() -> void:
 	var temp_calc = (float(SEAGULL.hungers[0]) + float(SEAGULL.hungers[1])) / 2; # ENi Note: tested if works with randi() % 10 + 1
 	current_hunger =  int(temp_calc)
 	level_manager = get_parent().get_parent()
-	Sfx.play_this("Seagull")
 
 func control_speed(input_x: float = 0.0):
 	if input_x != 0.0: #Sunny note: != = not equal
@@ -93,8 +92,6 @@ func decrease_hunger(damage_value: int = 0):
 	if current_hunger - temp_value < SEAGULL.hungers[0]:
 		temp_value = damage_value - current_hunger
 	current_hunger -= temp_value
-	if current_hunger <= 3:
-		Sfx.play_this("Close")
 	
 func move_seagull():
 	global_position.x += current_speed_x * direction
@@ -106,11 +103,21 @@ func change_direction():
 		direction *= -1
 		current_hunger -= 1
 		global_position.x = get_viewport().get_visible_rect().size.x #TODO: fix this to actually have a size based bouncing
+		#ENI Note: using these to provide a sound feedback to the player that Hunger has reduced.
+		if current_hunger <= 3:
+			Sfx.play_this("Close")
+		else:
+			Sfx.play_this("Seagull")
 	if global_position.x <= 0: #TODO: fix this to be connected to the viewport size
 		animated_sprite_2d.flip_h = false
 		direction *= -1
 		current_hunger -= 1
 		global_position.x = 1 #TODO: fix this to actually have a size based bouncing
+		#ENI Note: using these to provide a sound feedback to the player that Hunger has reduced.
+		if current_hunger <= 3:
+			Sfx.play_this("Close")
+		else:
+			Sfx.play_this("Seagull")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
