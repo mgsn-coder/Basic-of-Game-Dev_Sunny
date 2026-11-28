@@ -28,7 +28,8 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ll71j"]
 size = Vector2(14, 15)
 
-[node name="Drone" type="CharacterBody2D" unique_id=236513463]
+[node name="Drone" type="Area2D" unique_id=249825013]
+collision_mask = 6
 script = ExtResource("1_pbc2g")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=461585185]

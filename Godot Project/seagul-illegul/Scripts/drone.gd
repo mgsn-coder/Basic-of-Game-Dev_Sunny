@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends Area2D
 
 const DRONE = preload("res://Resources/drone.tres")
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -39,11 +39,12 @@ func _process(delta: float) -> void:
 	temp_out()
 
 #ENi Note: recycled Sunny's previous code as I forgot how to make signal functions.
-func _on_body_entered(body: Node2D) -> void:
-	if body is Player:
-		body.decrease_hunger(my_damage)
-		collision_shape_2d.disabled = true
-		damaged = true
+func _on_body_entered(body: CharacterBody2D) -> void:
+	print("colision Drone detect")
+	print(body.name)
+	body.decrease_hunger(my_damage)
+	collision_shape_2d.disabled = true
+	damaged = true
 
 #ENI Note: recycled Sunny's enemy script's logic here.
 func _on_visible_on_screen_enabler_2d_screen_exited() -> void:
