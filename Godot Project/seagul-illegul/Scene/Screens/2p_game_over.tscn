@@ -159,6 +159,26 @@ grow_horizontal = 2
 grow_vertical = 0
 color = Color(0.7236963, 0.64430124, 0.7575296, 1)
 
+[node name="replay" type="Button" parent="PanelContainer/winner/PanelContainer" unique_id=718676112]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = -23.0
+offset_right = 28.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 8
+text = "REPLAY
+"
+script = ExtResource("3_ckmqb")
+
 [node name="main menu" type="Button" parent="PanelContainer/winner/PanelContainer" unique_id=1345226970]
 layout_mode = 1
 anchors_preset = 8
@@ -167,9 +187,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -28.0
-offset_top = -21.0
+offset_top = 3.0
 offset_right = 28.0
-offset_bottom = -1.0
+offset_bottom = 23.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
@@ -177,26 +197,6 @@ size_flags_vertical = 0
 theme_override_font_sizes/font_size = 8
 text = "MAIN MENU"
 script = ExtResource("2_qhv6h")
-
-[node name="quit" type="Button" parent="PanelContainer/winner/PanelContainer" unique_id=718676112]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -28.0
-offset_top = 4.0
-offset_right = 28.0
-offset_bottom = 24.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-theme_override_font_sizes/font_size = 8
-text = "QUIT
-"
-script = ExtResource("3_ckmqb")
 
 [node name="Image logo" type="TextureRect" parent="." unique_id=107284485]
 visible = false
@@ -215,5 +215,5 @@ grow_vertical = 2
 texture = ExtResource("4_68jqq")
 expand_mode = 1
 
+[connection signal="pressed" from="PanelContainer/winner/PanelContainer/replay" to="PanelContainer/winner/PanelContainer/replay" method="_on_pressed"]
 [connection signal="pressed" from="PanelContainer/winner/PanelContainer/main menu" to="PanelContainer/winner/PanelContainer/main menu" method="_on_pressed"]
-[connection signal="pressed" from="PanelContainer/winner/PanelContainer/quit" to="PanelContainer/winner/PanelContainer/quit" method="_on_pressed"]
