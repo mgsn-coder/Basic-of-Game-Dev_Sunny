@@ -33,6 +33,7 @@ collision_layer = 2
 collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_brub5")
+player2_color = Array[float]([255.0, 205.0, 100.0])
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=862445514]
 sprite_frames = SubResource("SpriteFrames_fxwi0")
@@ -43,9 +44,3 @@ frame_progress = 0.75647646
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1427470469]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_ey6sf")
-
-[node name="Timer" type="Timer" parent="." unique_id=758930428]
-wait_time = 0.6
-one_shot = true
-
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
