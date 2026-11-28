@@ -13,7 +13,7 @@ var my_damage: int = 0;
 var damaged: bool = false;
 var my_timeout: int = 0; 
 
-var level_manager: Node2D = null
+#var level_manager: Node2D = null
 
 func _init() -> void:
 	my_damage = DRONE.damage
@@ -21,7 +21,6 @@ func _init() -> void:
 	my_speed = randf_range(DRONE.speeds[0], DRONE.speeds[1])
 	#ENI Note: the spawner should check which edge the drone should appear?
 	global_position.y = randf_range(32, 150)
-	level_manager = $"."
 
 func move():
 	global_position.x += my_speed * my_direction
@@ -35,7 +34,7 @@ func temp_out():
 			damaged = false
 			my_timeout = DRONE.time_out
 
-func update():
+func _process(delta: float) -> void:
 	move()
 	temp_out()
 

@@ -17,11 +17,21 @@ func _process(delta: float) -> void:
 		tick = default_tick
 
 func spawn_drone():
-	#Sunny note: Build a new copy of itself and return to root node
+	#Sunny note: Build a new copy of a drone
 	var d = drone_template.instantiate() 
-	#Sunny note: Connecting drone with Level manager after the drone is created
-	#Level manager is the parent of drone manager
-	d.level_manager = get_parent()
+	'''
+	Sunny note: 
+		Random the spawn position(x) of manager's new child
+		Either x = 0, or x = 320 (Array[0,320])
+		By using randi_range(0,1), no decimal numbers
+	'''
+	var edges: Array[float] = [0,320]
+	var index: = randi_range(0,1)
+	print(edges)
+	print(index)
+	d.global_position.x = edges[index]
+	if d.global_position.x >= 150:
+		d.my_direction *= -1
 	#Sunny note: drone manager adds the new drone under itself as a child
 	add_child(d)
 	
