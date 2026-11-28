@@ -38,6 +38,10 @@ window/size/window_height_override=256
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[gui]
+
+theme/custom="uid://dfj1gcsmvxqii"
+
 [input]
 
 move_left_1={
