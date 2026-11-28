@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://dg2iaebfa8h82"]
 
 [ext_resource type="Script" uid="uid://bt7bj5syt222c" path="res://Scripts/drone.gd" id="1_pbc2g"]
-[ext_resource type="Texture2D" uid="uid://cia8mk1uh83o0" path="res://Asset/Seagull/drone.PNG" id="2_p2q2k"]
+[ext_resource type="Texture2D" uid="uid://db18vmf5evsek" path="res://Asset/Seagull/New Asset/Drone.png" id="2_5k6be"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nh2pa"]
-atlas = ExtResource("2_p2q2k")
-region = Rect2(0, 0, 32, 16)
+atlas = ExtResource("2_5k6be")
+region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wa5be"]
-atlas = ExtResource("2_p2q2k")
-region = Rect2(0, 16, 32, 16)
+atlas = ExtResource("2_5k6be")
+region = Rect2(16, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_17613"]
 animations = [{
@@ -26,7 +26,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ll71j"]
-size = Vector2(30, 14)
+size = Vector2(14, 15)
 
 [node name="Drone" type="CharacterBody2D" unique_id=236513463]
 script = ExtResource("1_pbc2g")
@@ -35,7 +35,9 @@ script = ExtResource("1_pbc2g")
 sprite_frames = SubResource("SpriteFrames_17613")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.44350004
+frame = 1
+frame_progress = 0.8816328
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1490647036]
+position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_ll71j")
