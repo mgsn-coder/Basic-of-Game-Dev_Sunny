@@ -4,8 +4,8 @@ extends Node2D
 @export var kid_template: PackedScene 
 
 
-var tick: int = 10 #Sunny note; when tick hits 0, drone is spawned
-const default_tick: int = 60 #Sunny note; 60 is ever frames
+var tick: int = 1200 #Sunny note; when tick hits 0, drone is spawned
+const default_tick: int = 180 #Sunny note; 60 is ever frames
 #const is not able to change
 
 
