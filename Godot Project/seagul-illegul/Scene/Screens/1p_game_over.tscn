@@ -142,9 +142,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -28.0
-offset_top = -21.0
+offset_top = 3.0
 offset_right = 28.0
-offset_bottom = -1.0
+offset_bottom = 23.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
@@ -153,7 +153,7 @@ theme_override_font_sizes/font_size = 8
 text = "MAIN MENU"
 script = ExtResource("2_3bekd")
 
-[node name="quit" type="Button" parent="PanelContainer/Text Logo/PanelContainer" unique_id=718676112]
+[node name="replay" type="Button" parent="PanelContainer/Text Logo/PanelContainer" unique_id=718676112]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -161,15 +161,16 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -28.0
-offset_top = 4.0
+offset_top = -22.0
 offset_right = 28.0
-offset_bottom = 24.0
+offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 8
-text = "QUIT
+text = "REPLAY
+
 "
 script = ExtResource("3_2313i")
 
@@ -191,4 +192,4 @@ texture = ExtResource("4_bjmfv")
 expand_mode = 1
 
 [connection signal="pressed" from="PanelContainer/Text Logo/PanelContainer/main menu" to="PanelContainer/Text Logo/PanelContainer/main menu" method="_on_pressed"]
-[connection signal="pressed" from="PanelContainer/Text Logo/PanelContainer/quit" to="PanelContainer/Text Logo/PanelContainer/quit" method="_on_pressed"]
+[connection signal="pressed" from="PanelContainer/Text Logo/PanelContainer/replay" to="PanelContainer/Text Logo/PanelContainer/replay" method="_on_pressed"]
