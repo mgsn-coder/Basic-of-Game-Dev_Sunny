@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ba81terpfxddf"]
+
+[ext_resource type="Texture2D" uid="uid://vh5q7s566rw5" path="res://Asset/Seagull/New Asset/BG.png" id="1_ooiv6"]
+
+[node name="BG" type="ParallaxBackground" unique_id=484510173]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="." unique_id=575771712]
+motion_scale = Vector2(0.6, 1)
+motion_mirroring = Vector2(320, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer" unique_id=87255863]
+texture = ExtResource("1_ooiv6")
+centered = false
