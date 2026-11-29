@@ -1,0 +1,54 @@
+[gd_resource type="Theme" format=3 uid="uid://dfj1gcsmvxqii"]
+
+[ext_resource type="FontFile" uid="uid://cwrx7te4hg2ef" path="res://Asset/fonts/PixelOperator8.ttf" id="1_prqno"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prqno"]
+bg_color = Color(1.4092478, 0.41689026, 0.32667598, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 4.0
+expand_margin_right = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rcmgk"]
+bg_color = Color(0, 0.54949737, 1.0457529, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 4.0
+expand_margin_right = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3khc2"]
+bg_color = Color(0, 0, 0, 0.5921569)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 8.0
+expand_margin_top = 4.0
+expand_margin_right = 8.0
+expand_margin_bottom = 4.0
+
+[resource]
+default_font = ExtResource("1_prqno")
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+Button/fonts/font = ExtResource("1_prqno")
+Button/styles/focus = SubResource("StyleBoxFlat_prqno")
+Button/styles/hover = SubResource("StyleBoxFlat_rcmgk")
+Button/styles/normal = SubResource("StyleBoxFlat_rcmgk")
+Button/styles/pressed = SubResource("StyleBoxFlat_3khc2")

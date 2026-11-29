@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dg2iaebfa8h82"]
+
+[ext_resource type="Script" uid="uid://bt7bj5syt222c" path="res://Scripts/drone.gd" id="1_pbc2g"]
+[ext_resource type="Texture2D" uid="uid://db18vmf5evsek" path="res://Asset/Seagull/New Asset/Drone.png" id="2_5k6be"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nh2pa"]
+atlas = ExtResource("2_5k6be")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wa5be"]
+atlas = ExtResource("2_5k6be")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_17613"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nh2pa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wa5be")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ll71j"]
+size = Vector2(14, 15)
+
+[node name="Drone" type="Area2D" unique_id=249825013]
+collision_mask = 6
+script = ExtResource("1_pbc2g")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=461585185]
+sprite_frames = SubResource("SpriteFrames_17613")
+animation = &"idle"
+autoplay = "idle"
+frame = 1
+frame_progress = 0.8816328
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1490647036]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_ll71j")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

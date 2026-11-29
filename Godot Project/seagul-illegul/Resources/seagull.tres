@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Seagull" format=3 uid="uid://dhppth0cxlcbt"]
+
+[ext_resource type="Script" uid="uid://bpa0yuniae07f" path="res://Resources/seagull_resource.gd" id="1_ueg21"]
+
+[resource]
+script = ExtResource("1_ueg21")
+metadata/_custom_type_script = "uid://bpa0yuniae07f"

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c1vac3fp30mys"]
+
+[ext_resource type="Texture2D" uid="uid://b5km38if7c14a" path="res://Asset/Seagull/New Asset/Burger.png" id="1_sig0y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbc2g"]
+atlas = ExtResource("1_sig0y")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2q2k"]
+atlas = ExtResource("1_sig0y")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a5evq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbc2g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2q2k")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ll71j"]
+size = Vector2(16, 14)
+
+[node name="burger" type="CharacterBody2D" unique_id=236513463]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=461585185]
+sprite_frames = SubResource("SpriteFrames_a5evq")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.0736928
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1490647036]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_ll71j")

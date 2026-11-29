@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cffw3ynmk0fxn"]
+
+[ext_resource type="Script" uid="uid://d4m308c6grv1p" path="res://Scripts/level_manager.gd" id="1_dk8al"]
+[ext_resource type="PackedScene" uid="uid://cfkd3racauy6x" path="res://Scene/Systems/level_hud.tscn" id="1_jed81"]
+[ext_resource type="PackedScene" uid="uid://dhiubelsq7ckv" path="res://Scene/Systems/player_input.tscn" id="1_wm8as"]
+[ext_resource type="PackedScene" uid="uid://ba81terpfxddf" path="res://Scene/Screens/parallax_bg.tscn" id="2_y0vab"]
+[ext_resource type="PackedScene" uid="uid://biyktljhwd0ub" path="res://Scene/Screens/clouds.tscn" id="3_y0vab"]
+[ext_resource type="PackedScene" uid="uid://211sqq68xo5v" path="res://Scene/Objects/fish_manager.tscn" id="5_e6hfy"]
+[ext_resource type="PackedScene" uid="uid://c30h5n1jnsau2" path="res://Scene/Objects/drone_manager.tscn" id="6_lf03f"]
+[ext_resource type="PackedScene" uid="uid://ciud8ivqsbvan" path="res://Scene/Objects/kid_manager.tscn" id="7_4b2mr"]
+
+[node name="Level" type="Node2D" unique_id=299684066]
+script = ExtResource("1_dk8al")
+
+[node name="BG" parent="." unique_id=484510173 instance=ExtResource("2_y0vab")]
+
+[node name="Clouds" parent="." unique_id=846531422 instance=ExtResource("3_y0vab")]
+
+[node name="LevelHUD" parent="." unique_id=228426119 instance=ExtResource("1_jed81")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="PlayerInput" parent="." unique_id=995797763 instance=ExtResource("1_wm8as")]
+position = Vector2(150, 56)
+
+[node name="FishManager" parent="." unique_id=239127926 instance=ExtResource("5_e6hfy")]
+
+[node name="DroneManager" parent="." unique_id=1354806517 instance=ExtResource("6_lf03f")]
+
+[node name="kid_manager" parent="." unique_id=972725287 instance=ExtResource("7_4b2mr")]

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://5o2o1pcey3f0"]
+
+[ext_resource type="Texture2D" uid="uid://vh5q7s566rw5" path="res://Asset/Seagull/New Asset/BG.png" id="1_40x51"]
+
+[node name="beach background" type="Sprite2D" unique_id=814227672]
+modulate = Color(1.1172874, 1.1172874, 1.1172874, 1)
+oversampling_with_scale = 1
+texture_repeat = 2
+texture = ExtResource("1_40x51")
+centered = false

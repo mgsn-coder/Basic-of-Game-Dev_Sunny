@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://duxc2mov3omiq"]
+
+[ext_resource type="AudioStream" uid="uid://4ldkbqbdf7ee" path="res://Asset/Audio/music/sunnyday.ogg" id="2_cqx6a"]
+[ext_resource type="AudioStream" uid="uid://b4cfy3yqdlne5" path="res://Asset/Audio/music/sky.mp3" id="2_ksi0i"]
+[ext_resource type="AudioStream" uid="uid://o7nsn7ja1v8" path="res://Asset/Audio/music/Childhood Flavors.ogg" id="3_m4e4h"]
+[ext_resource type="Script" uid="uid://bw4p8iyka1ios" path="res://Scripts/music.gd" id="3_swhgs"]
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_4tjfh"]
+clip_count = 3
+clip_0/name = &"main_menu"
+clip_0/stream = ExtResource("2_cqx6a")
+clip_0/auto_advance = 0
+clip_1/name = &"level"
+clip_1/stream = ExtResource("2_ksi0i")
+clip_1/auto_advance = 0
+clip_2/name = &"results"
+clip_2/stream = ExtResource("3_m4e4h")
+clip_2/auto_advance = 0
+
+[node name="Music" type="AudioStreamPlayer2D" unique_id=1550214913]
+stream = SubResource("AudioStreamInteractive_4tjfh")
+autoplay = true
+bus = &"music"
+script = ExtResource("3_swhgs")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

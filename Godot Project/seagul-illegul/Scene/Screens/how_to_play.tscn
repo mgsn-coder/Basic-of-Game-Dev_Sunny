@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://bn1aylxvh0pvk"]
+
+[ext_resource type="PackedScene" uid="uid://5o2o1pcey3f0" path="res://Scene/Screens/Beach_bg.tscn" id="1_5c282"]
+[ext_resource type="Script" uid="uid://cryd8ynqbyxvw" path="res://Scripts/UI/button_back.gd" id="3_4syin"]
+
+[node name="how to play" type="Control" unique_id=1617697081]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="beach background" parent="." unique_id=814227672 instance=ExtResource("1_5c282")]
+
+[node name="PanelContainer" type="Panel" parent="." unique_id=20267975]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.0
+offset_top = -117.5
+offset_right = 148.0
+offset_bottom = 117.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="PanelContainer" unique_id=589977420]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 2.0
+offset_bottom = 51.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "HOW TO PLAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer" type="ColorRect" parent="PanelContainer/Title" unique_id=1530725288]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 10.0
+offset_bottom = 175.5
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.43123907, 0.7916788, 0.9805847, 1)
+
+[node name="H2P text" type="Label" parent="PanelContainer/Title/PanelContainer" unique_id=1198450021]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -142.0
+offset_top = -75.25
+offset_right = 144.0
+offset_bottom = 49.75
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 5
+text = "The game uses ARROW (1P) and WASD (2P) keys.
+
+The Seagull moves automatically. 
+
+Increase Seagull's SPEED by pressingthe direction Seagull is moving.
+Decrease Seagull's SPEED by pressingagainst the direction Seagull is moving.
+
+Fly down by holding down.
+Seagull returns back to the sky ifdown is not pressed.
+
+Eat Fish and Burgers to increase Hunger.
+Drones, Kids and changing direction reduces Hunger.
+
+The game ends when a Seagull's Hunger is 0."
+
+[node name="back" type="Button" parent="PanelContainer/Title/PanelContainer" unique_id=639169107]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -22.0
+offset_top = -26.0
+offset_right = 22.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 8
+text = "BACK"
+script = ExtResource("3_4syin")
+
+[connection signal="pressed" from="PanelContainer/Title/PanelContainer/back" to="PanelContainer/Title/PanelContainer/back" method="_on_pressed"]

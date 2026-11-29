@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://bsl1624aww8r6"]
+
+[ext_resource type="Texture2D" uid="uid://p2dsce3ilfg3" path="res://Asset/Seagull/New Asset/Kid.png" id="1_m8o3v"]
+[ext_resource type="Script" uid="uid://bd2mg7i5jpbf2" path="res://Scripts/kidburger.gd" id="1_vaolq"]
+[ext_resource type="Script" uid="uid://dgglp24r3x57r" path="res://Scripts/kid.gd" id="2_8f42o"]
+[ext_resource type="Texture2D" uid="uid://b5km38if7c14a" path="res://Asset/Seagull/New Asset/Burger.png" id="2_vaolq"]
+[ext_resource type="Script" uid="uid://c6na0nw5yrsc1" path="res://Scripts/burger.gd" id="4_c12wv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nkoyn"]
+atlas = ExtResource("1_m8o3v")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnhbi"]
+atlas = ExtResource("1_m8o3v")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_17613"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nkoyn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nnhbi")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ll71j"]
+size = Vector2(15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7w86"]
+atlas = ExtResource("2_vaolq")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4fj1g"]
+atlas = ExtResource("2_vaolq")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y1hqu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v7w86")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4fj1g")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_32ndw"]
+size = Vector2(14, 14)
+
+[node name="Kidburger" type="Node2D" unique_id=1361205063]
+script = ExtResource("1_vaolq")
+
+[node name="Kid" type="Area2D" parent="." unique_id=249825013]
+unique_name_in_owner = true
+collision_mask = 6
+script = ExtResource("2_8f42o")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Kid" unique_id=461585185]
+sprite_frames = SubResource("SpriteFrames_17613")
+animation = &"idle"
+autoplay = "idle"
+frame = 1
+frame_progress = 0.0032478704
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Kid" unique_id=1490647036]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_ll71j")
+
+[node name="RayCast2D" type="RayCast2D" parent="Kid" unique_id=1604257844]
+position = Vector2(-2, -4)
+target_position = Vector2(-16, -13)
+collision_mask = 6
+
+[node name="Burger" type="Area2D" parent="." unique_id=1082204851]
+unique_name_in_owner = true
+position = Vector2(12, -9)
+collision_mask = 6
+script = ExtResource("4_c12wv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Burger" unique_id=2094745954]
+sprite_frames = SubResource("SpriteFrames_y1hqu")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Burger" unique_id=97664167]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_32ndw")
+
+[connection signal="body_entered" from="Kid" to="Kid" method="_on_body_entered"]
+[connection signal="body_entered" from="Burger" to="Burger" method="_on_body_entered"]

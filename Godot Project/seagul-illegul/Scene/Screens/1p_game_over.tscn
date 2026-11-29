@@ -1,0 +1,195 @@
+[gd_scene format=3 uid="uid://dfaxmvj4tf74d"]
+
+[ext_resource type="Texture2D" uid="uid://dedi74r1jvvkj" path="res://Asset/Backgrounds/purple.png" id="1_3bekd"]
+[ext_resource type="Script" uid="uid://bc3x3njsahvkh" path="res://Scripts/UI/1p_game_over.gd" id="1_xmb20"]
+[ext_resource type="Script" uid="uid://bvy0xtfq5wvmf" path="res://Scripts/UI/button_main_menu.gd" id="2_3bekd"]
+[ext_resource type="Script" uid="uid://bqjgk3rb87cw3" path="res://Scripts/UI/button_quit.gd" id="3_2313i"]
+[ext_resource type="Texture2D" uid="uid://wpynthr4ixtv" path="res://Asset/Seagull/PH_Logo.png" id="4_bjmfv"]
+
+[node name="1P_Game_Over" type="Control" unique_id=1617697081]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xmb20")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1662271285]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_3bekd")
+expand_mode = 1
+
+[node name="PanelContainer" type="Panel" parent="." unique_id=20267975]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -93.5
+offset_right = 70.0
+offset_bottom = 93.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Text Logo" type="Label" parent="PanelContainer" unique_id=589977420]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 4.5
+offset_bottom = 27.5
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="score container" type="Panel" parent="PanelContainer/Text Logo" unique_id=631353213]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 25.0
+offset_bottom = 93.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Results" type="Label" parent="PanelContainer/Text Logo/score container" unique_id=378962926]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 15.0
+offset_bottom = 29.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 10
+text = "RESULTS"
+horizontal_alignment = 1
+
+[node name="hi-score" type="Label" parent="PanelContainer/Text Logo/score container/Results" unique_id=1287694891]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 21.0
+offset_top = 25.0
+offset_right = -81.0
+offset_bottom = 34.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 6
+text = "HI-SCORE :"
+
+[node name="hi_score num" type="Label" parent="PanelContainer/Text Logo/score container/Results" unique_id=1503449958]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 78.0
+offset_top = 25.0
+offset_right = -14.0
+offset_bottom = 34.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 6
+text = "XXXXXXXXXXX"
+horizontal_alignment = 1
+
+[node name="current score" type="Label" parent="PanelContainer/Text Logo/score container/Results" unique_id=2080332489]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.75
+offset_top = 37.0
+offset_right = -67.25
+offset_bottom = 46.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 6
+text = "CURRENT SCORE : "
+
+[node name="current_score num" type="Label" parent="PanelContainer/Text Logo/score container/Results" unique_id=1065097421]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 78.0
+offset_top = 37.0
+offset_right = -14.0
+offset_bottom = 46.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 6
+text = "XXXXXXXXXXX"
+horizontal_alignment = 1
+
+[node name="PanelContainer" type="ColorRect" parent="PanelContainer/Text Logo" unique_id=1530725288]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 93.0
+offset_bottom = 153.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.7236963, 0.64430124, 0.7575296, 1)
+
+[node name="main menu" type="Button" parent="PanelContainer/Text Logo/PanelContainer" unique_id=1345226970]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = 3.0
+offset_right = 28.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 8
+text = "MAIN MENU"
+script = ExtResource("2_3bekd")
+
+[node name="replay" type="Button" parent="PanelContainer/Text Logo/PanelContainer" unique_id=718676112]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = -22.0
+offset_right = 28.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 8
+text = "REPLAY
+
+"
+script = ExtResource("3_2313i")
+
+[node name="Image logo" type="TextureRect" parent="." unique_id=107284485]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.5
+offset_top = -74.0
+offset_right = 44.5
+offset_bottom = -42.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_bjmfv")
+expand_mode = 1
+
+[connection signal="pressed" from="PanelContainer/Text Logo/PanelContainer/main menu" to="PanelContainer/Text Logo/PanelContainer/main menu" method="_on_pressed"]
+[connection signal="pressed" from="PanelContainer/Text Logo/PanelContainer/replay" to="PanelContainer/Text Logo/PanelContainer/replay" method="_on_pressed"]

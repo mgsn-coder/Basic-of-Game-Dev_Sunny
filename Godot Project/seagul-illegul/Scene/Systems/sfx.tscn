@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://besuvn8ib6ceq"]
+
+[ext_resource type="AudioStream" uid="uid://pjexfvltb1kg" path="res://Asset/Audio/sounds/arrow_hit.ogg" id="1_oye7q"]
+[ext_resource type="AudioStream" uid="uid://dufb8u4jdbti1" path="res://Asset/Audio/sounds/bling.ogg" id="2_tomvu"]
+[ext_resource type="AudioStream" uid="uid://ctalikgevg2oy" path="res://Asset/Audio/sounds/bird.ogg" id="3_m4psh"]
+[ext_resource type="AudioStream" uid="uid://blrjkmkf7hnll" path="res://Asset/Audio/sounds/achieved.ogg" id="4_ptaul"]
+[ext_resource type="AudioStream" uid="uid://b2603ex6tn0li" path="res://Asset/Audio/sounds/hurt.ogg" id="5_6vk4f"]
+[ext_resource type="AudioStream" uid="uid://bbjd3mnb2wykx" path="res://Asset/Audio/sounds/fly_away.ogg" id="6_xruhj"]
+[ext_resource type="AudioStream" uid="uid://b7rdn6cejlqvw" path="res://Asset/Audio/sounds/nearly_dead.ogg" id="7_8y8wh"]
+[ext_resource type="Script" uid="uid://bj85bunhvxfa6" path="res://Scripts/sfx.gd" id="8_tomvu"]
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_nb7co"]
+
+[node name="Sfx" type="AudioStreamPlayer2D" unique_id=1805956468]
+stream = SubResource("AudioStreamInteractive_nb7co")
+bus = &"SFX"
+script = ExtResource("8_tomvu")
+
+[node name="Menu Move" type="AudioStreamPlayer2D" parent="." unique_id=1326959866]
+stream = ExtResource("1_oye7q")
+
+[node name="Menu Select" type="AudioStreamPlayer2D" parent="." unique_id=249492176]
+stream = ExtResource("2_tomvu")
+
+[node name="Seagull" type="AudioStreamPlayer2D" parent="." unique_id=853806531]
+stream = ExtResource("3_m4psh")
+
+[node name="Eat" type="AudioStreamPlayer2D" parent="." unique_id=1839376968]
+stream = ExtResource("4_ptaul")
+
+[node name="Hit" type="AudioStreamPlayer2D" parent="." unique_id=468374349]
+stream = ExtResource("5_6vk4f")
+
+[node name="Lose" type="AudioStreamPlayer2D" parent="." unique_id=641344299]
+stream = ExtResource("6_xruhj")
+
+[node name="Close" type="AudioStreamPlayer2D" parent="." unique_id=1914180168]
+stream = ExtResource("7_8y8wh")

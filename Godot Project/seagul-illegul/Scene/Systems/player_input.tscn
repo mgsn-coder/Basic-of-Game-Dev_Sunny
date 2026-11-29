@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://dhiubelsq7ckv"]
+
+[ext_resource type="Script" uid="uid://c7lklr3sygdo3" path="res://Scripts/player_input.gd" id="1_yq6ly"]
+[ext_resource type="PackedScene" uid="uid://dcpuj1mu5yawu" path="res://Scene/Objects/seagull.tscn" id="2_atroe"]
+[ext_resource type="Script" uid="uid://b14p1hxb5wvxb" path="res://Scripts/id_label_P1.gd" id="3_30nyf"]
+[ext_resource type="Script" uid="uid://crmdcvibmunsw" path="res://Scripts/hunger_bar.gd" id="3_atroe"]
+[ext_resource type="Script" uid="uid://0g15vxid0ina" path="res://Scripts/id_label_P2.gd" id="5_w0lsc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w0lsc"]
+bg_color = Color(0.8511877, 0.043283418, 0.09839175, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yq6ly"]
+bg_color = Color(0.003921569, 0.6117647, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_30nyf"]
+bg_color = Color(0.8509804, 0.043137256, 0.09803922, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_atroe"]
+bg_color = Color(0.003921569, 0.6117647, 0, 1)
+
+[node name="PlayerInput" type="Node2D" unique_id=995797763]
+script = ExtResource("1_yq6ly")
+
+[node name="Player1" parent="." unique_id=1819413524 instance=ExtResource("2_atroe")]
+unique_name_in_owner = true
+collision_mask = 1
+
+[node name="Player1_id" type="Label" parent="Player1" unique_id=759511724]
+unique_name_in_owner = true
+offset_left = -5.0
+offset_top = -18.0
+offset_right = 5.0
+offset_bottom = -6.0
+theme_override_colors/font_color = Color(1, 0.11650002, 0.06999999, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "P1"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_30nyf")
+
+[node name="HungerBar" type="ProgressBar" parent="Player1" unique_id=86848116]
+offset_left = -6.0
+offset_top = 8.0
+offset_right = 7.0
+offset_bottom = 12.0
+theme_override_styles/background = SubResource("StyleBoxFlat_w0lsc")
+theme_override_styles/fill = SubResource("StyleBoxFlat_yq6ly")
+max_value = 10.0
+step = 0.0
+show_percentage = false
+script = ExtResource("3_atroe")
+
+[node name="Player2" parent="." unique_id=533506872 instance=ExtResource("2_atroe")]
+unique_name_in_owner = true
+position = Vector2(40, 0)
+collision_layer = 4
+collision_mask = 1
+this_is_player2 = true
+
+[node name="Player2_id" type="Label" parent="Player2" unique_id=1363232473]
+unique_name_in_owner = true
+offset_left = -5.0
+offset_top = -18.0
+offset_right = 5.0
+offset_bottom = -6.0
+theme_override_colors/font_color = Color(0, 0.513455, 0.88563496, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "P2"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("5_w0lsc")
+
+[node name="HungerBar" type="ProgressBar" parent="Player2" unique_id=694505745]
+offset_left = -6.0
+offset_top = 8.0
+offset_right = 7.0
+offset_bottom = 12.0
+theme_override_styles/background = SubResource("StyleBoxFlat_30nyf")
+theme_override_styles/fill = SubResource("StyleBoxFlat_atroe")
+max_value = 10.0
+step = 0.0
+show_percentage = false
+script = ExtResource("3_atroe")
+
+[connection signal="hunger_decreased" from="Player1" to="Player1/Player1_id" method="_on_player_1_hunger_decreased"]
+[connection signal="hunger_increased" from="Player1" to="Player1/Player1_id" method="_on_player_1_hunger_increased"]
+[connection signal="hunger_decreased" from="Player2" to="." method="_on_player_2_hunger_decreased"]
+[connection signal="hunger_decreased" from="Player2" to="Player2/Player2_id" method="_on_player_2_hunger_decreased"]
+[connection signal="hunger_increased" from="Player2" to="." method="_on_player_2_hunger_increased"]
+[connection signal="hunger_increased" from="Player2" to="Player2/Player2_id" method="_on_player_2_hunger_increased"]

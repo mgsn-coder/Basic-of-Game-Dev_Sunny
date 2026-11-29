@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dnhdkjv3nne2u"
-path="res://.godot/imported/beach.PNG-a1f183cbd4db208cff97ff1ec6f053db.ctex"
+uid="uid://cmsnt2vkt5g1j"
+path="res://.godot/imported/Beach.png-faa5f9b35a5c7480b1d0e4b1f9d10e4e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Asset/Seagull Original Asset/beach.PNG"
-dest_files=["res://.godot/imported/beach.PNG-a1f183cbd4db208cff97ff1ec6f053db.ctex"]
+source_file="res://Asset/Seagull/Beach.png"
+dest_files=["res://.godot/imported/Beach.png-faa5f9b35a5c7480b1d0e4b1f9d10e4e.ctex"]
 
 [params]
 

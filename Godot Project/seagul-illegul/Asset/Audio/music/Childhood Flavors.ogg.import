@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://o7nsn7ja1v8"
+path="res://.godot/imported/Childhood Flavors.ogg-6c3899efa1be9453d590fc598c50eed1.oggvorbisstr"
+
+[deps]
+
+source_file="res://Asset/Audio/music/Childhood Flavors.ogg"
+dest_files=["res://.godot/imported/Childhood Flavors.ogg-6c3899efa1be9453d590fc598c50eed1.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

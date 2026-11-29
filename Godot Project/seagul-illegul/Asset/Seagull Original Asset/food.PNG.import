@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://eru5msi0mch3"
-path="res://.godot/imported/food.PNG-1c848547508556182ce99592997e5f4c.ctex"
+uid="uid://dyfwemrwiq12n"
+path="res://.godot/imported/food.PNG-27a7f5ec4295e8d26dcc2846a87fc2eb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Asset/Seagull Original Asset/food.PNG"
-dest_files=["res://.godot/imported/food.PNG-1c848547508556182ce99592997e5f4c.ctex"]
+source_file="res://Asset/Seagull/food.PNG"
+dest_files=["res://.godot/imported/food.PNG-27a7f5ec4295e8d26dcc2846a87fc2eb.ctex"]
 
 [params]
 
