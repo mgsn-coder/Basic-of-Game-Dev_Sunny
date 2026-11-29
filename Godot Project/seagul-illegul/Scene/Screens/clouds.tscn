@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://biyktljhwd0ub"]
+
+[ext_resource type="Script" uid="uid://bli52kpy3kaow" path="res://Scripts/parallax_bg.gd" id="1_gyt5d"]
+[ext_resource type="Texture2D" uid="uid://dpmnnmde05d73" path="res://Asset/Seagull/New Asset/cloud1.png" id="3_aa8ls"]
+[ext_resource type="Texture2D" uid="uid://c4w5voani5kin" path="res://Asset/Seagull/New Asset/cloud2.png" id="4_xcidl"]
+
+[node name="Clouds" type="ParallaxBackground" unique_id=846531422]
+script = ExtResource("1_gyt5d")
+scroll_speed = 25.0
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="." unique_id=1053433489]
+texture_repeat = 2
+motion_mirroring = Vector2(320, 0)
+
+[node name="cloud3" type="Sprite2D" parent="ParallaxLayer" unique_id=1167269777]
+position = Vector2(118, 56)
+scale = Vector2(0.29687485, 0.29687476)
+texture = ExtResource("3_aa8ls")
+centered = false
+
+[node name="cloud4" type="Sprite2D" parent="ParallaxLayer" unique_id=1683962208]
+position = Vector2(30.999998, 126)
+scale = Vector2(0.20312512, 0.20312507)
+texture = ExtResource("3_aa8ls")
+centered = false
+flip_h = true
+
+[node name="cloud2" type="Sprite2D" parent="ParallaxLayer" unique_id=854450042]
+position = Vector2(206, 100)
+scale = Vector2(0.421875, 0.421875)
+texture = ExtResource("4_xcidl")
+centered = false
