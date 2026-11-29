@@ -30,18 +30,25 @@ corner_radius_bottom_left = 4
 expand_margin_left = 4.0
 expand_margin_right = 4.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4nyps"]
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3khc2"]
+bg_color = Color(0, 0, 0, 0.5921569)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 8.0
+expand_margin_top = 4.0
+expand_margin_right = 8.0
+expand_margin_bottom = 4.0
 
 [resource]
 default_font = ExtResource("1_prqno")
-default_font_size = 0
-Button/font_sizes/font_size = 8
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+Button/fonts/font = ExtResource("1_prqno")
 Button/styles/focus = SubResource("StyleBoxFlat_prqno")
 Button/styles/hover = SubResource("StyleBoxFlat_rcmgk")
-Button/styles/hover_pressed = SubResource("StyleBoxFlat_4nyps")
 Button/styles/normal = SubResource("StyleBoxFlat_rcmgk")
+Button/styles/pressed = SubResource("StyleBoxFlat_3khc2")

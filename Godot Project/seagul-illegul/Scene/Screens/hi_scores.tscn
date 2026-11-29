@@ -35,7 +35,7 @@ offset_bottom = 114.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HI_SCORES" type="Label" parent="PanelContainer" unique_id=589977420]
+[node name="Title" type="Label" parent="PanelContainer" unique_id=589977420]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -47,7 +47,7 @@ text = "HI-SCORES"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PanelContainer" type="ColorRect" parent="PanelContainer/HI_SCORES" unique_id=1530725288]
+[node name="PanelContainer" type="ColorRect" parent="PanelContainer/Title" unique_id=1530725288]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -59,7 +59,7 @@ grow_horizontal = 2
 grow_vertical = 0
 color = Color(0.43123907, 0.7916788, 0.9805847, 1)
 
-[node name="TextEdit" type="TextEdit" parent="PanelContainer/HI_SCORES/PanelContainer" unique_id=1094174892]
+[node name="TextEdit" type="Label" parent="PanelContainer/Title/PanelContainer" unique_id=1180251009]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -79,7 +79,7 @@ hi - scores data
 hi - scores data
 hi - scores data"
 
-[node name="back" type="Button" parent="PanelContainer/HI_SCORES/PanelContainer" unique_id=639169107]
+[node name="back" type="Button" parent="PanelContainer/Title/PanelContainer" unique_id=639169107]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -94,10 +94,8 @@ grow_horizontal = 2
 grow_vertical = 0
 size_flags_horizontal = 4
 size_flags_vertical = 0
-focus_neighbor_top = NodePath("../2 player")
-focus_neighbor_bottom = NodePath("../1 player")
 theme_override_font_sizes/font_size = 8
 text = "BACK"
 script = ExtResource("3_t4d3t")
 
-[connection signal="pressed" from="PanelContainer/HI_SCORES/PanelContainer/back" to="PanelContainer/HI_SCORES/PanelContainer/back" method="_on_pressed"]
+[connection signal="pressed" from="PanelContainer/Title/PanelContainer/back" to="PanelContainer/Title/PanelContainer/back" method="_on_pressed"]
