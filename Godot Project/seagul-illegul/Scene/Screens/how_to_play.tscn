@@ -51,7 +51,7 @@ grow_horizontal = 2
 grow_vertical = 0
 color = Color(0.43123907, 0.7916788, 0.9805847, 1)
 
-[node name="TextEdit" type="Label" parent="PanelContainer/Title/PanelContainer" unique_id=1198450021]
+[node name="H2P text" type="Label" parent="PanelContainer/Title/PanelContainer" unique_id=1198450021]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -64,10 +64,21 @@ offset_right = 144.0
 offset_bottom = 49.75
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 8
-text = "info info info info info info info info info info
-info info info info info info info info info info
-info info info info info info info info info info"
+theme_override_font_sizes/font_size = 5
+text = "The game uses ARROW (1P) and WASD (2P) keys.
+
+The Seagull moves automatically. 
+
+Increase Seagull's SPEED by pressingthe direction Seagull is moving.
+Decrease Seagull's SPEED by pressingagainst the direction Seagull is moving.
+
+Fly down by holding down.
+Seagull returns back to the sky ifdown is not pressed.
+
+Eat Fish and Burgers to increase Hunger.
+Drones, Kids and changing direction reduces Hunger.
+
+The game ends when a Seagull's Hunger is 0."
 
 [node name="back" type="Button" parent="PanelContainer/Title/PanelContainer" unique_id=639169107]
 layout_mode = 1
