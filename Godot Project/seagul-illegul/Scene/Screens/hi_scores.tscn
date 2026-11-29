@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://df1m47ptphyco"]
 
 [ext_resource type="PackedScene" uid="uid://5o2o1pcey3f0" path="res://Scene/Screens/Beach_bg.tscn" id="1_6mnuk"]
+[ext_resource type="Script" uid="uid://cte5xn2nj3rrw" path="res://Scripts/hi_score_menu_text.gd" id="2_t4d3t"]
 [ext_resource type="Script" uid="uid://cryd8ynqbyxvw" path="res://Scripts/UI/button_back.gd" id="3_t4d3t"]
 
 [node name="hi-scores" type="Control" unique_id=1617697081]
@@ -51,7 +52,7 @@ grow_horizontal = 2
 grow_vertical = 0
 color = Color(0.43123907, 0.7916788, 0.9805847, 1)
 
-[node name="TextEdit" type="Label" parent="PanelContainer/Title/PanelContainer" unique_id=1180251009]
+[node name="Hi-Score text" type="Label" parent="PanelContainer/Title/PanelContainer" unique_id=1180251009]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -70,6 +71,7 @@ hi - scores data
 hi - scores data
 hi - scores data
 hi - scores data"
+script = ExtResource("2_t4d3t")
 
 [node name="back" type="Button" parent="PanelContainer/Title/PanelContainer" unique_id=639169107]
 layout_mode = 1
