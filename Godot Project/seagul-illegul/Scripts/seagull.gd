@@ -48,12 +48,15 @@ func control_speed(input_x: float = 0.0):
 	if current_hunger >= 8: #ENI Note: Fat Seagull
 		allowed_speed = [SEAGULL.speeds[0], SEAGULL.speeds[0] + 2] 
 		normal_speed = SEAGULL.speeds[0] + 1
+		animated_sprite_2d.play("Fat")
 	elif current_hunger <= 3: #ENI Note: Slim Seagull
 		allowed_speed = [SEAGULL.speeds[1] - 2, SEAGULL.speeds[1]] 
 		normal_speed = SEAGULL.speeds[1] - 1
+		animated_sprite_2d.play("Slim")
 	else: #ENI Note: normal Seagull
 		normal_speed = (SEAGULL.speeds[0] + SEAGULL.speeds[1]) / 2
 		allowed_speed = [normal_speed - 1, normal_speed + 1]
+		animated_sprite_2d.play("Normal")
 	if input_x != 0.0: #Sunny note: != = not equal
 		var temp_speed = current_speed_x
 		if input_x == direction: #ENI Note: player presses the same direction

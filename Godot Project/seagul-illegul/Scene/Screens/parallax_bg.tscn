@@ -5,6 +5,7 @@
 [node name="BG" type="ParallaxBackground" unique_id=484510173]
 
 [node name="ParallaxLayer" type="ParallaxLayer" parent="." unique_id=575771712]
+texture_repeat = 2
 motion_scale = Vector2(0.6, 1)
 motion_mirroring = Vector2(320, 0)
 

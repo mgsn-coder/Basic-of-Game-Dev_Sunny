@@ -1,7 +1,15 @@
 [gd_scene format=3 uid="uid://dcpuj1mu5yawu"]
 
 [ext_resource type="Script" uid="uid://bi4uxlaa83770" path="res://Scripts/seagull.gd" id="1_brub5"]
-[ext_resource type="Texture2D" uid="uid://dh14v8th12e1x" path="res://Asset/Seagull/Seagull actual size.PNG" id="2_ykjgk"]
+[ext_resource type="Texture2D" uid="uid://dh14v8th12e1x" path="res://Asset/Seagull/Seagull actual size.png" id="2_ykjgk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ny0q2"]
+atlas = ExtResource("2_ykjgk")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brub5"]
+atlas = ExtResource("2_ykjgk")
+region = Rect2(0, 16, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mud5u"]
 atlas = ExtResource("2_ykjgk")
@@ -11,8 +19,27 @@ region = Rect2(16, 0, 16, 16)
 atlas = ExtResource("2_ykjgk")
 region = Rect2(16, 16, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ey6sf"]
+atlas = ExtResource("2_ykjgk")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t17mx"]
+atlas = ExtResource("2_ykjgk")
+region = Rect2(32, 16, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_fxwi0"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ny0q2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_brub5")
+}],
+"loop": 1,
+"name": &"Fat",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mud5u")
@@ -21,7 +48,18 @@ animations = [{
 "texture": SubResource("AtlasTexture_fvocf")
 }],
 "loop": 1,
-"name": &"Idle",
+"name": &"Normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ey6sf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t17mx")
+}],
+"loop": 1,
+"name": &"Slim",
 "speed": 5.0
 }]
 
@@ -37,9 +75,10 @@ player2_color = Array[float]([255.0, 205.0, 100.0])
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=862445514]
 sprite_frames = SubResource("SpriteFrames_fxwi0")
-animation = &"Idle"
-autoplay = "Idle"
-frame_progress = 0.75647646
+animation = &"Fat"
+autoplay = "Normal"
+frame = 1
+frame_progress = 0.022523714
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1427470469]
 position = Vector2(0, 0.5)
