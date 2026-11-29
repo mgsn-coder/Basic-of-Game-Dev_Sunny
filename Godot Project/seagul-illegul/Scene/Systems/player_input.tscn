@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://c7lklr3sygdo3" path="res://Scripts/player_input.gd" id="1_yq6ly"]
 [ext_resource type="PackedScene" uid="uid://dcpuj1mu5yawu" path="res://Scene/Objects/seagull.tscn" id="2_atroe"]
+[ext_resource type="Script" uid="uid://b14p1hxb5wvxb" path="res://Scripts/id_label_P1.gd" id="3_30nyf"]
 [ext_resource type="Script" uid="uid://crmdcvibmunsw" path="res://Scripts/hunger_bar.gd" id="3_atroe"]
+[ext_resource type="Script" uid="uid://0g15vxid0ina" path="res://Scripts/id_label_P2.gd" id="5_w0lsc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w0lsc"]
 bg_color = Color(0.8511877, 0.043283418, 0.09839175, 1)
@@ -36,6 +38,7 @@ theme_override_font_sizes/font_size = 8
 text = "P1"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("3_30nyf")
 
 [node name="HungerBar" type="ProgressBar" parent="Player1" unique_id=86848116]
 offset_left = -6.0
@@ -69,6 +72,7 @@ theme_override_font_sizes/font_size = 8
 text = "P2"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("5_w0lsc")
 
 [node name="HungerBar" type="ProgressBar" parent="Player2" unique_id=694505745]
 offset_left = -6.0
@@ -82,7 +86,9 @@ step = 0.0
 show_percentage = false
 script = ExtResource("3_atroe")
 
-[connection signal="hunger_decreased" from="Player1" to="." method="_on_player_1_hunger_decreased"]
-[connection signal="hunger_increased" from="Player1" to="." method="_on_player_1_hunger_increased"]
+[connection signal="hunger_decreased" from="Player1" to="Player1/Player1_id" method="_on_player_1_hunger_decreased"]
+[connection signal="hunger_increased" from="Player1" to="Player1/Player1_id" method="_on_player_1_hunger_increased"]
 [connection signal="hunger_decreased" from="Player2" to="." method="_on_player_2_hunger_decreased"]
+[connection signal="hunger_decreased" from="Player2" to="Player2/Player2_id" method="_on_player_2_hunger_decreased"]
 [connection signal="hunger_increased" from="Player2" to="." method="_on_player_2_hunger_increased"]
+[connection signal="hunger_increased" from="Player2" to="Player2/Player2_id" method="_on_player_2_hunger_increased"]

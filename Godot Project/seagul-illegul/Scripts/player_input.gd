@@ -51,40 +51,10 @@ func get_input_2P():
 	if Input.is_action_pressed("move_back_1"):
 		input_map_1.y = -1
 	player_1.control_altitude(input_map_1.y)
-	
 
-func check_player_tag(two_players: bool = false):
-	if player_1_id.text != label_texts[0]:
-		currently_waiting[0] -= 1
-		if currently_waiting[0] <= 0:
-			player_1_id.text = label_texts[0]
-			currently_waiting[0] = wait_time
-	if two_players && player_2_id.text != label_texts[1]:
-		currently_waiting[1] -= 1
-		if currently_waiting[1] <= 0:
-			player_2_id.text = label_texts[1]
-			currently_waiting[1] = wait_time
 
 func _process(_delta: float) -> void:
 	if !player_2.visible:
 		get_input_1P()
-		check_player_tag(false)
 	else:
 		get_input_2P()
-		check_player_tag(true)
-
-
-func _on_player_1_hunger_decreased(value: int) -> void:
-	player_1_id.text = "- " + str(value)
-
-
-func _on_player_1_hunger_increased(value: int) -> void:
-	player_1_id.text = "+ " + str(value)
-
-
-func _on_player_2_hunger_decreased(value: int) -> void:
-	player_2_id.text = "- " + str(value)
-
-
-func _on_player_2_hunger_increased(value: int) -> void:
-	player_2_id.text = "+ " + str(value)
