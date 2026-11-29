@@ -61,21 +61,27 @@ color = Color(0.43123907, 0.7916788, 0.9805847, 1)
 
 [node name="TextEdit" type="Label" parent="PanelContainer/Title/PanelContainer" unique_id=94746876]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -142.0
-offset_top = -75.25
-offset_right = 144.0
-offset_bottom = 49.75
+offset_left = -191.5
+offset_right = 191.5
+offset_bottom = 129.0
 grow_horizontal = 2
-grow_vertical = 2
 theme_override_font_sizes/font_size = 8
-text = "info info info info info info info info info info
-info info info info info info info info info info
-info info info info info info info info info info"
+text = "
+Developer - Chattawan P.& Erik N.
+Lead Artist & Lead Designer- Chattawan P.
+Lead Programmer & Sound Designer - Erik N.
+
+All musics and sounds were downloaded 
+from OpenGameArt.org
+
+“Sunny Day - Day 6” by Zane Little Music
+“Ice Cream Truck Theme” by CleytonKauffman
+“Sky” by Guy G. Gamerson
+“NES Sounds” by Baŝto"
+horizontal_alignment = 1
 
 [node name="back" type="Button" parent="PanelContainer/Title/PanelContainer" unique_id=639169107]
 layout_mode = 1
