@@ -24,6 +24,7 @@ unique_name_in_owner = true
 collision_mask = 1
 
 [node name="Player1_id" type="Label" parent="Player1" unique_id=759511724]
+unique_name_in_owner = true
 offset_left = -5.0
 offset_top = -18.0
 offset_right = 5.0
@@ -56,6 +57,7 @@ collision_mask = 1
 this_is_player2 = true
 
 [node name="Player2_id" type="Label" parent="Player2" unique_id=1363232473]
+unique_name_in_owner = true
 offset_left = -5.0
 offset_top = -18.0
 offset_right = 5.0
@@ -79,3 +81,8 @@ max_value = 10.0
 step = 0.0
 show_percentage = false
 script = ExtResource("3_atroe")
+
+[connection signal="hunger_decreased" from="Player1" to="." method="_on_player_1_hunger_decreased"]
+[connection signal="hunger_increased" from="Player1" to="." method="_on_player_1_hunger_increased"]
+[connection signal="hunger_decreased" from="Player2" to="." method="_on_player_2_hunger_decreased"]
+[connection signal="hunger_increased" from="Player2" to="." method="_on_player_2_hunger_increased"]

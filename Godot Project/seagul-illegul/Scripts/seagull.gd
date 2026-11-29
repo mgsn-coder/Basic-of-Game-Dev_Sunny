@@ -12,6 +12,10 @@ var current_speed_y: float = 0.0;
 var altitude_penalty: int = 0;
 
 var level_manager: Node2D = null;
+var my_parent: Node2D = null;
+
+signal hunger_increased(value: int)
+signal hunger_decreased(value: int)
 
 '''
 ENI Note: 
@@ -86,12 +90,20 @@ func increase_hunger(heal_value: int = 0):
 	if current_hunger + temp_value > SEAGULL.hungers[1]:
 		temp_value = SEAGULL.hungers[1] - current_hunger
 	current_hunger += temp_value
+	if this_is_player2:
+		hunger_increased.emit(temp_value)
+	else:
+		hunger_increased.emit(temp_value)
 
 func decrease_hunger(damage_value: int = 0):
 	var temp_value = damage_value
 	if current_hunger - temp_value < SEAGULL.hungers[0]:
 		temp_value = damage_value - current_hunger
 	current_hunger -= temp_value
+	if this_is_player2:
+		hunger_decreased.emit(temp_value)
+	else:
+		hunger_decreased.emit(temp_value)
 	
 func move_seagull():
 	global_position.x += current_speed_x * direction
