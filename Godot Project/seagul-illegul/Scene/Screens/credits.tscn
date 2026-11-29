@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bidowl684unll"]
 
-[ext_resource type="Texture2D" uid="uid://cmsnt2vkt5g1j" path="res://Asset/Seagull/Beach.png" id="1_x2y4w"]
+[ext_resource type="PackedScene" uid="uid://5o2o1pcey3f0" path="res://Scene/Screens/Beach_bg.tscn" id="1_x2y4w"]
 [ext_resource type="Script" uid="uid://cryd8ynqbyxvw" path="res://Scripts/UI/button_back.gd" id="2_vq5xu"]
 
 [node name="credits" type="Control" unique_id=1617697081]
@@ -11,15 +11,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Background" type="TextureRect" parent="." unique_id=1662271285]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("1_x2y4w")
-expand_mode = 1
+[node name="beach background" parent="." unique_id=814227672 instance=ExtResource("1_x2y4w")]
 
 [node name="PanelContainer" type="Panel" parent="." unique_id=20267975]
 layout_mode = 1
@@ -70,9 +62,9 @@ offset_bottom = 129.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 8
 text = "
-Developer - Chattawan P.& Erik N.
+Developed by Chattawan P.& Erik N.
 Lead Artist & Lead Designer - Chattawan P.
-Lead Programmer & Sound Designer - Erik N.
+System Designer & Sound Designer - Erik N.
 
 All musics and sounds were downloaded 
 from OpenGameArt.org
