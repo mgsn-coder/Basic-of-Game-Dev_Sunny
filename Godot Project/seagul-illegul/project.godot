@@ -36,7 +36,6 @@ window/size/viewport_height=256
 window/size/window_width_override=320
 window/size/window_height_override=256
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [gui]
 
