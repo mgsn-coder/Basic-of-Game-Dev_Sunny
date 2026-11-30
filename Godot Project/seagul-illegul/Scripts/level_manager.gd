@@ -8,6 +8,12 @@ var points: Array[int] = [0,0] #ENI Note: player 1, player 2
 var player_1: CharacterBody2D = null
 var player_2: CharacterBody2D = null
 
+#ENI Note: since I learned how to make own signals, testing if spawning would be attached to the points instead of time
+signal first_point_milestone()
+signal second_point_milestone()
+signal final_point_milestone()
+var point_milestones_done: Array[bool] = [false,false,false]
+
 func _ready() -> void:
 	player_1 = player_input.get_child(0)
 	if GameMaster.playing_2P_mode:
@@ -26,6 +32,15 @@ func increase_point(body_name: String, current_point: int = 0):
 			points[0] += current_point
 		player_2.name:
 			points[1] += current_point
+	if !point_milestones_done[0] && (points[0] >= 5 || points[1] >= 5):
+				first_point_milestone.emit()
+				point_milestones_done[0] = true
+	if !point_milestones_done[1] && (points[0] >= 10 || points[1] >= 10):
+				second_point_milestone.emit()
+				point_milestones_done[1] = true
+	if !point_milestones_done[2] && (points[0] >= 15 || points[1] >= 15):
+				final_point_milestone.emit()
+				point_milestones_done[2] = true
 
 func update_points():
 	level_hud.update_points(points)

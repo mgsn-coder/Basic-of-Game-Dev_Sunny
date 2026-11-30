@@ -75,9 +75,14 @@ frame_progress = 0.0032478704
 position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_ll71j")
 
-[node name="RayCast2D" type="RayCast2D" parent="Kid" unique_id=1604257844]
+[node name="RayCast2D_1" type="RayCast2D" parent="Kid" unique_id=1604257844]
 position = Vector2(-2, -4)
-target_position = Vector2(-16, -13)
+target_position = Vector2(-18, -18)
+collision_mask = 6
+
+[node name="RayCast2D_2" type="RayCast2D" parent="Kid" unique_id=1490476065]
+position = Vector2(-2, -4)
+target_position = Vector2(0, -24)
 collision_mask = 6
 
 [node name="Burger" type="Area2D" parent="." unique_id=1082204851]

@@ -3,7 +3,8 @@ extends Area2D
 var my_damage: int = 0
 
 @onready var my_parent: Node2D = $".."
-@onready var ray_cast: RayCast2D = $RayCast2D
+@onready var ray_cast_1: RayCast2D = $RayCast2D_1
+@onready var ray_cast_2: RayCast2D = $RayCast2D_2
 
 
 func player_detected():
@@ -19,7 +20,7 @@ func _on_body_entered(body: CharacterBody2D) -> void:
 	player_detected()
 
 func _process(_delta: float) -> void:
-	if ray_cast.is_colliding():
+	if ray_cast_1.is_colliding() || ray_cast_2.is_colliding():
 		print("Kid's Ray Cast detect")
 		Sfx.play_this("Lose")
 		player_detected()

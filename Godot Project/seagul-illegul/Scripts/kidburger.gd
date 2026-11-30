@@ -22,8 +22,9 @@ var damaged: bool = false;
 
 func calculate_y_speed():
 	var value_1 = kid.my_damage
-	var value_2 = burger.my_heal
-	var value_3 = burger.my_point
+	#ENI Note: these should assure that higher point/heal value is more difficult.
+	var value_2 = KID.heal_values[1] - burger.my_heal
+	var value_3 = KID.point_values[1] - burger.my_point 
 	var average = float((value_1 + value_2 + value_3) / 3)
 	my_speed_y = average / 10
 

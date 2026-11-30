@@ -1,26 +1,28 @@
 extends Node2D
 
-signal kid_spawned(value:bool)
-var signal_done: bool = false
-
 #Sunny note: create a package of resources (nodes, its child, script)
 @export var kid_template: PackedScene 
+var point_milestones: int = 0
 
-
-var tick: int = 1200 #Sunny note; when tick hits 0, drone is spawned
-const default_tick: int = 145 #Sunny note; 60 is ever frames
+var tick: int = 60 #Sunny note; when tick hits 0, drone is spawned
+'''
+ENi Note:
+I know that I could have made default_ticks as array in Drone and Fish managers as well.
+I want to have a bit different logic in those, in case Sunny wants to learn 
+how the match/switch cases work.
+I hope it is easier to follow when naming matches the values/elements.
+'''
+const default_ticks: Array[int] = [135, 180]
 #const is not able to change
-
+var start_spawning: bool = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void: 
-	tick -= 1 #Sunny note: Every frame, tick is reduced by 1
-	if tick <= 0:
-		spawn_kid()
-		tick = default_tick
-		if !signal_done:
-			kid_spawned.emit(true)
-			signal_done = true
+	if start_spawning:
+			tick -= 1 #Sunny note: Every frame, tick is reduced by 1
+			if tick <= 0:
+				spawn_kid()
+				tick = default_ticks[point_milestones]
 
 func spawn_kid():
 	#Sunny note: Build a new copy of a drone
@@ -50,3 +52,9 @@ func spawn_kid():
 	#Sunny note: drone manager adds the new drone under itself as a child
 	add_child(k)
 	
+
+func _on_level_second_point_milestone() -> void:
+	start_spawning = true
+
+func _on_level_final_point_milestone() -> void:
+	point_milestones += 1

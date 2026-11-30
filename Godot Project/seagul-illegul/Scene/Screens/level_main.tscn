@@ -32,5 +32,11 @@ position = Vector2(150, 56)
 
 [node name="kid_manager" parent="." unique_id=972725287 instance=ExtResource("7_4b2mr")]
 
-[connection signal="kid_spawned" from="kid_manager" to="FishManager" method="_on_kid_manager_kid_spawned"]
-[connection signal="kid_spawned" from="kid_manager" to="DroneManager" method="_on_kid_manager_kid_spawned"]
+[connection signal="final_point_milestone" from="." to="FishManager" method="_on_level_final_point_milestone"]
+[connection signal="final_point_milestone" from="." to="DroneManager" method="_on_level_final_point_milestone"]
+[connection signal="final_point_milestone" from="." to="kid_manager" method="_on_level_final_point_milestone"]
+[connection signal="first_point_milestone" from="." to="FishManager" method="_on_level_first_point_milestone"]
+[connection signal="first_point_milestone" from="." to="DroneManager" method="_on_level_first_point_milestone"]
+[connection signal="second_point_milestone" from="." to="FishManager" method="_on_level_second_point_milestone"]
+[connection signal="second_point_milestone" from="." to="DroneManager" method="_on_level_second_point_milestone"]
+[connection signal="second_point_milestone" from="." to="kid_manager" method="_on_level_second_point_milestone"]
