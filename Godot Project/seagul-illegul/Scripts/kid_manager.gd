@@ -1,11 +1,14 @@
 extends Node2D
 
+signal kid_spawned(value:bool)
+var signal_done: bool = false
+
 #Sunny note: create a package of resources (nodes, its child, script)
 @export var kid_template: PackedScene 
 
 
 var tick: int = 1200 #Sunny note; when tick hits 0, drone is spawned
-const default_tick: int = 180 #Sunny note; 60 is ever frames
+const default_tick: int = 145 #Sunny note; 60 is ever frames
 #const is not able to change
 
 
@@ -15,6 +18,9 @@ func _process(_delta: float) -> void:
 	if tick <= 0:
 		spawn_kid()
 		tick = default_tick
+		if !signal_done:
+			kid_spawned.emit(true)
+			signal_done = true
 
 func spawn_kid():
 	#Sunny note: Build a new copy of a drone
