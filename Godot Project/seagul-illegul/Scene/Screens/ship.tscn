@@ -35,8 +35,7 @@ motion_mirroring = Vector2(320, 0)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ParallaxLayer" unique_id=261484891]
 modulate = Color(0.9476022, 1.1401925, 1.1209335, 1)
 texture_repeat = 2
-position = Vector2(328, 142)
+position = Vector2(321, 142)
 sprite_frames = SubResource("SpriteFrames_fxwi0")
 autoplay = "default"
-frame = 1
-frame_progress = 0.6015867
+frame_progress = 0.9241572

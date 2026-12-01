@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bn1aylxvh0pvk"]
 
 [ext_resource type="PackedScene" uid="uid://5o2o1pcey3f0" path="res://Scene/Screens/Beach_bg.tscn" id="1_5c282"]
+[ext_resource type="Texture2D" uid="uid://bd8yfey1ubvmr" path="res://Asset/Seagull/New Asset/how to play.png" id="2_ljo8v"]
 [ext_resource type="Script" uid="uid://cryd8ynqbyxvw" path="res://Scripts/UI/button_back.gd" id="3_4syin"]
 
 [node name="how to play" type="Control" unique_id=1617697081]
@@ -32,26 +33,29 @@ layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 2.0
-offset_bottom = 51.0
+offset_bottom = 36.5
 grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "HOW TO PLAY"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PanelContainer" type="ColorRect" parent="PanelContainer/Title" unique_id=1530725288]
+[node name="PanelContainer" type="TextureRect" parent="PanelContainer/Title" unique_id=751967237]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 10.0
-offset_bottom = 175.5
+offset_top = -4.0
+offset_right = 0.24002075
+offset_bottom = 157.0
 grow_horizontal = 2
 grow_vertical = 0
-color = Color(0.43123907, 0.7916788, 0.9805847, 1)
+texture = ExtResource("2_ljo8v")
+expand_mode = 1
 
 [node name="H2P text" type="Label" parent="PanelContainer/Title/PanelContainer" unique_id=1198450021]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -87,10 +91,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -22.0
-offset_top = -26.0
-offset_right = 22.0
-offset_bottom = -6.0
+offset_left = -22.12001
+offset_top = 7.0
+offset_right = 21.87999
+offset_bottom = 27.0
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_horizontal = 4
