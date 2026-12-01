@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://daxl2tk4jtbdb"]
+
+[ext_resource type="Script" uid="uid://bli52kpy3kaow" path="res://Scripts/parallax_bg.gd" id="1_apk3t"]
+[ext_resource type="Texture2D" uid="uid://bq41b3406urhe" path="res://Asset/Seagull/New Asset/Ship.png" id="1_m3gnm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apk3t"]
+atlas = ExtResource("1_m3gnm")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qid7b"]
+atlas = ExtResource("1_m3gnm")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fxwi0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apk3t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qid7b")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 1.0
+}]
+
+[node name="Ship" type="ParallaxBackground" unique_id=2119499971]
+script = ExtResource("1_apk3t")
+scroll_speed = 10.0
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="." unique_id=849581848]
+motion_mirroring = Vector2(320, 0)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ParallaxLayer" unique_id=261484891]
+modulate = Color(0.9476022, 1.1401925, 1.1209335, 1)
+texture_repeat = 2
+position = Vector2(328, 142)
+sprite_frames = SubResource("SpriteFrames_fxwi0")
+autoplay = "default"
+frame = 1
+frame_progress = 0.6015867
