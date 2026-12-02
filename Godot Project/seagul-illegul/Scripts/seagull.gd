@@ -124,8 +124,8 @@ func move_seagull():
 	global_position.y += current_speed_y
 
 func change_direction():
-	if global_position.x >= get_viewport().get_visible_rect().size.x:
-		global_position.x = get_viewport().get_visible_rect().size.x - 1
+	if global_position.x > get_viewport().get_visible_rect().size.x:
+		global_position.x = get_viewport().get_visible_rect().size.x
 		animated_sprite_2d.flip_h = true
 		direction *= -1
 		var altitude_penalty: int = 1
@@ -137,8 +137,8 @@ func change_direction():
 			Sfx.play_this("Close")
 		else:
 			Sfx.play_this("Seagull")
-	if global_position.x <= 0: 
-		global_position.x = 1
+	elif global_position.x < 0: 
+		global_position.x = 0
 		animated_sprite_2d.flip_h = false
 		direction *= -1
 		var altitude_penalty: int = 1

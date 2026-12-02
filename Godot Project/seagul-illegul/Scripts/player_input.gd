@@ -52,9 +52,14 @@ func get_input_2P():
 		input_map_1.y = -1
 	player_1.control_altitude(input_map_1.y)
 
+func _ready() -> void:
+	if !GameMaster.playing_2P_mode:
+		remove_child(player_2)
+		player_2.queue_free()
+	player_1.animated_sprite_2d.flip_h = true
 
 func _process(_delta: float) -> void:
-	if !player_2.visible:
+	if !GameMaster.playing_2P_mode:
 		get_input_1P()
 	else:
 		get_input_2P()

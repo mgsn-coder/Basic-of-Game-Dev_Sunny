@@ -34,7 +34,7 @@ func spawn_fish():
 	f.level_manager = get_parent()
 	if point_milestones <= 1:
 		f.global_position.x = randf_range(128,192)
-		f.my_speed_y = f.FISH.speeds[point_milestones]
+		f.my_speed_y = f.FISH.speeds[0]
 		f.my_point = f.FISH.point_values[point_milestones]
 		f.my_heal = f.FISH.heal_values[point_milestones]
 		f.my_speed_x = point_milestones

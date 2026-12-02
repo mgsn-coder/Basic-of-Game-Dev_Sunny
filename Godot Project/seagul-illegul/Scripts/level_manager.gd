@@ -20,10 +20,22 @@ func _ready() -> void:
 		player_2 = player_input.get_child(1)
 	else:
 		#Sunny note: Erik told me to move player 2 out of fish's reach with this code
-		player_input.get_child(1).global_position.y = -100
-		player_input.get_child(1).visible = false
+		#player_input.get_child(1).global_position.y = -100
+		#player_input.get_child(1).visible = false
 		level_hud.get_child(1).visible = false
 	Music.change_music()
+
+func make_signal_first():
+	first_point_milestone.emit()
+	point_milestones_done[0] = true
+
+func make_signal_second():
+	second_point_milestone.emit()
+	point_milestones_done[1] = true
+
+func make_signal_final():
+	final_point_milestone.emit()
+	point_milestones_done[2] = true
 
 func increase_point(body_name: String, current_point: int = 0):
 	#ENI Note: using match so I can learn Godot's way of switch cases and this could be expanded to 2+ game feature.
@@ -32,15 +44,23 @@ func increase_point(body_name: String, current_point: int = 0):
 			points[0] += current_point
 		player_2.name:
 			points[1] += current_point
-	if !point_milestones_done[0] && (points[0] >= 5 || points[1] >= 5):
-				first_point_milestone.emit()
-				point_milestones_done[0] = true
-	if !point_milestones_done[1] && (points[0] >= 10 || points[1] >= 10):
-				second_point_milestone.emit()
-				point_milestones_done[1] = true
-	if !point_milestones_done[2] && (points[0] >= 15 || points[1] >= 15):
-				final_point_milestone.emit()
-				point_milestones_done[2] = true
+	if !point_milestones_done[0]:
+		#ENI Note: In 1P mode, 5 points collected by player
+		if !GameMaster.playing_2P_mode && points[0] >= 5:
+			make_signal_first()
+		#ENI Note: In 2P mode, 5 points collected by players combined
+		elif points[0] + points[1] >= 5:
+			make_signal_first()
+	if !point_milestones_done[1]:
+		if !GameMaster.playing_2P_mode && points[0] >= 10:
+			make_signal_second()
+		elif points[0] + points[1] >= 10:
+			make_signal_second()
+	if !point_milestones_done[2]:
+		if !GameMaster.playing_2P_mode && points[0] >= 15:
+			make_signal_final()
+		elif points[0] + points[1] >= 15:
+			make_signal_final()
 
 func update_points():
 	level_hud.update_points(points)
