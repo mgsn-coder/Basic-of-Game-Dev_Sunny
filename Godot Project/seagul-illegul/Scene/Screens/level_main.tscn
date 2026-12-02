@@ -6,9 +6,32 @@
 [ext_resource type="PackedScene" uid="uid://ba81terpfxddf" path="res://Scene/Screens/parallax_bg.tscn" id="2_y0vab"]
 [ext_resource type="PackedScene" uid="uid://biyktljhwd0ub" path="res://Scene/Screens/clouds.tscn" id="3_y0vab"]
 [ext_resource type="PackedScene" uid="uid://daxl2tk4jtbdb" path="res://Scene/Screens/ship.tscn" id="4_4vr1v"]
+[ext_resource type="Texture2D" uid="uid://5fqo8gpgt6jq" path="res://Asset/Seagull/New Asset/Sun.png" id="5_0fg2a"]
 [ext_resource type="PackedScene" uid="uid://211sqq68xo5v" path="res://Scene/Objects/fish_manager.tscn" id="5_e6hfy"]
 [ext_resource type="PackedScene" uid="uid://c30h5n1jnsau2" path="res://Scene/Objects/drone_manager.tscn" id="6_lf03f"]
 [ext_resource type="PackedScene" uid="uid://ciud8ivqsbvan" path="res://Scene/Objects/kid_manager.tscn" id="7_4b2mr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0fg2a"]
+atlas = ExtResource("5_0fg2a")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3cab"]
+atlas = ExtResource("5_0fg2a")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fxwi0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0fg2a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d3cab")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 1.0
+}]
 
 [node name="Level" type="Node2D" unique_id=299684066]
 script = ExtResource("1_dk8al")
@@ -18,6 +41,15 @@ script = ExtResource("1_dk8al")
 [node name="Clouds" parent="." unique_id=846531422 instance=ExtResource("3_y0vab")]
 
 [node name="Ship" parent="." unique_id=2119499971 instance=ExtResource("4_4vr1v")]
+
+[node name="Sun" type="AnimatedSprite2D" parent="." unique_id=725367940]
+modulate = Color(0.919078, 0.919078, 0.91907775, 1)
+position = Vector2(256, 0)
+sprite_frames = SubResource("SpriteFrames_fxwi0")
+autoplay = "default"
+frame = 1
+frame_progress = 0.34581625
+centered = false
 
 [node name="LevelHUD" parent="." unique_id=228426119 instance=ExtResource("1_jed81")]
 anchors_preset = 0
