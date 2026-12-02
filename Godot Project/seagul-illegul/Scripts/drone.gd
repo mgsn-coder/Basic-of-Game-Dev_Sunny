@@ -13,6 +13,8 @@ var my_damage: int = 0;
 var damaged: bool = false;
 var my_timeout: int = 0; 
 
+var delete_me: bool = false;
+
 #var level_manager: Node2D = null
 
 func _init() -> void:
@@ -35,9 +37,20 @@ func temp_out():
 			damaged = false
 			my_timeout = DRONE.time_out
 
+'''
+#ENI Note: this is a debugging function.
+I am not sure if the function I copied from Sunny's old scripts does not work
+because we do not have a camera node in the level.
+==> Most likely it is, as now the Remote Drone works as I want.
+'''
+func check_removal():
+	if global_position.x < 0 || global_position.x > get_viewport().get_visible_rect().size.x:
+		delete_me = true
+
 func _process(_delta: float) -> void:
 	move()
 	temp_out()
+	check_removal()
 
 #ENi Note: recycled Sunny's previous code as I forgot how to make signal functions.
 func _on_body_entered(body: CharacterBody2D) -> void:
@@ -60,4 +73,5 @@ func _on_body_entered(body: CharacterBody2D) -> void:
 #ENI Note: recycled Sunny's enemy script's logic here.
 func _on_visible_on_screen_enabler_2d_screen_exited() -> void:
 	#clean up off-screen objects
-	queue_free()
+	delete_me = true;
+	#queue_free()

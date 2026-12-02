@@ -19,6 +19,7 @@ var my_direction_x: float = -1.0;
 var my_direction_y: float = 1.0;
 
 var damaged: bool = false;
+var delete_me: bool = true;
 
 func calculate_y_speed():
 	var value_1 = kid.my_damage
@@ -62,10 +63,12 @@ func prepare_exit():
 		burger.visible = false
 	damaged = true
 
+func check_removal():
+	var max_x = get_viewport().get_visible_rect().size.x + 32
+	var max_y = get_viewport().get_visible_rect().size.y + 32
+	if global_position.x < -32 || global_position.x > max_x || global_position.y > max_y:
+		delete_me = true
+
 func _process(_delta: float) -> void:
 	move()
 	change_direction_y()
-	
-func _on_visible_on_screen_enabler_2d_screen_exited() -> void:
-	#clean up off-screen objects
-	queue_free()

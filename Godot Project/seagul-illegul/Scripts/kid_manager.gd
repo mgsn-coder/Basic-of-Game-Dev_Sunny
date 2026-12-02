@@ -24,6 +24,12 @@ func _process(_delta: float) -> void:
 				spawn_kid()
 				tick = default_ticks[point_milestones]
 
+func _physics_process(_delta: float) -> void:
+	for n in get_children():
+		if n.delete_me:
+			remove_child(n)
+			n.queue_free()
+
 func spawn_kid():
 	#Sunny note: Build a new copy of a drone
 	var k = kid_template.instantiate() 
