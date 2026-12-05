@@ -16,6 +16,7 @@ grow_vertical = 2
 script = ExtResource("1_qhv6h")
 
 [node name="game over bg" parent="." unique_id=846531422 instance=ExtResource("2_ckmqb")]
+scroll_speed = 15.0
 
 [node name="PanelContainer" type="Panel" parent="." unique_id=20267975]
 layout_mode = 1
