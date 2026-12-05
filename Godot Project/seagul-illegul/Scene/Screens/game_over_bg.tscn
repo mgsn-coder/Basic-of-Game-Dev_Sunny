@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b2e3ldkxajskk"]
+
+[ext_resource type="Script" uid="uid://bli52kpy3kaow" path="res://Scripts/parallax_bg.gd" id="1_ebdxq"]
+[ext_resource type="Texture2D" uid="uid://don6u8r7xi1bg" path="res://Asset/Seagull/New Asset/Game over bg.png" id="2_ebdxq"]
+
+[node name="game over bg" type="ParallaxBackground" unique_id=846531422]
+script = ExtResource("1_ebdxq")
+scroll_speed = 15.0
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="." unique_id=1053433489]
+texture_repeat = 2
+motion_mirroring = Vector2(0, 256)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer" unique_id=1312426573]
+scale = Vector2(0.21333332, 0.21333332)
+texture = ExtResource("2_ebdxq")
+centered = false

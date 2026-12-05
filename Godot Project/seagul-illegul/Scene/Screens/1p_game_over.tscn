@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bc3x3njsahvkh" path="res://Scripts/UI/1p_game_over.gd" id="1_xmb20"]
 [ext_resource type="Script" uid="uid://bvy0xtfq5wvmf" path="res://Scripts/UI/button_main_menu.gd" id="2_3bekd"]
-[ext_resource type="PackedScene" uid="uid://5o2o1pcey3f0" path="res://Scene/Screens/Beach_bg.tscn" id="2_xmb20"]
+[ext_resource type="PackedScene" uid="uid://b2e3ldkxajskk" path="res://Scene/Screens/game_over_bg.tscn" id="2_xmb20"]
 [ext_resource type="Script" uid="uid://bqjgk3rb87cw3" path="res://Scripts/UI/button_quit.gd" id="3_2313i"]
 [ext_resource type="Texture2D" uid="uid://wpynthr4ixtv" path="res://Asset/Seagull/PH_Logo.png" id="4_bjmfv"]
 
@@ -15,7 +15,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_xmb20")
 
-[node name="beach background" parent="." unique_id=814227672 instance=ExtResource("2_xmb20")]
+[node name="game over bg" parent="." unique_id=846531422 instance=ExtResource("2_xmb20")]
 
 [node name="PanelContainer" type="Panel" parent="." unique_id=20267975]
 layout_mode = 1
@@ -124,7 +124,7 @@ offset_top = 93.0
 offset_bottom = 153.0
 grow_horizontal = 2
 grow_vertical = 0
-color = Color(0.43137255, 0.7921569, 0.98039216, 1)
+color = Color(0.47843137, 0.34509805, 0.5294118, 1)
 
 [node name="main menu" type="Button" parent="PanelContainer/Text Logo/PanelContainer" unique_id=1345226970]
 layout_mode = 1

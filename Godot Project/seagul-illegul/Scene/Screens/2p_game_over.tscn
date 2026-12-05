@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://chjmrf2utq8xx"]
 
-[ext_resource type="Texture2D" uid="uid://dedi74r1jvvkj" path="res://Asset/Backgrounds/purple.png" id="1_1k7lp"]
 [ext_resource type="Script" uid="uid://dvch7wurq8gdb" path="res://Scripts/UI/2p_game_over.gd" id="1_qhv6h"]
+[ext_resource type="PackedScene" uid="uid://b2e3ldkxajskk" path="res://Scene/Screens/game_over_bg.tscn" id="2_ckmqb"]
 [ext_resource type="Script" uid="uid://bvy0xtfq5wvmf" path="res://Scripts/UI/button_main_menu.gd" id="2_qhv6h"]
 [ext_resource type="Script" uid="uid://bqjgk3rb87cw3" path="res://Scripts/UI/button_quit.gd" id="3_ckmqb"]
 [ext_resource type="Texture2D" uid="uid://wpynthr4ixtv" path="res://Asset/Seagull/PH_Logo.png" id="4_68jqq"]
@@ -15,15 +15,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_qhv6h")
 
-[node name="Background" type="TextureRect" parent="." unique_id=1662271285]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("1_1k7lp")
-expand_mode = 1
+[node name="game over bg" parent="." unique_id=846531422 instance=ExtResource("2_ckmqb")]
 
 [node name="PanelContainer" type="Panel" parent="." unique_id=20267975]
 layout_mode = 1
@@ -157,7 +149,7 @@ offset_top = 93.0
 offset_bottom = 153.0
 grow_horizontal = 2
 grow_vertical = 0
-color = Color(0.7236963, 0.64430124, 0.7575296, 1)
+color = Color(0.47744167, 0.34449998, 0.53, 1)
 
 [node name="replay" type="Button" parent="PanelContainer/winner/PanelContainer" unique_id=718676112]
 layout_mode = 1
