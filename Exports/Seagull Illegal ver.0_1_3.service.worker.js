@@ -4,20 +4,20 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1796554938|126117197';
+const CACHE_VERSION = '1796561021|22955658';
 /** @type {string} */
 const CACHE_PREFIX = 'Seagul Illegul-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 /** @type {string} */
-const OFFLINE_URL = 'Seagull Illegal ver.0_1_2.offline.html';
+const OFFLINE_URL = 'Seagull Illegal ver.0_1_3.offline.html';
 /** @type {boolean} */
 const ENSURE_CROSSORIGIN_ISOLATION_HEADERS = true;
 // Files that will be cached on load.
 /** @type {string[]} */
-const CACHED_FILES = ["Seagull Illegal ver.0_1_2.html","Seagull Illegal ver.0_1_2.js","Seagull Illegal ver.0_1_2.offline.html","Seagull Illegal ver.0_1_2.audio.worklet.js","Seagull Illegal ver.0_1_2.audio.position.worklet.js"];
+const CACHED_FILES = ["Seagull Illegal ver.0_1_3.html","Seagull Illegal ver.0_1_3.js","Seagull Illegal ver.0_1_3.offline.html","Seagull Illegal ver.0_1_3.audio.worklet.js","Seagull Illegal ver.0_1_3.audio.position.worklet.js"];
 // Files that we might not want the user to preload, and will only be cached on first load.
 /** @type {string[]} */
-const CACHEABLE_FILES = ["Seagull Illegal ver.0_1_2.wasm","Seagull Illegal ver.0_1_2.pck","Seagull Illegal ver.0_1_2.side.wasm"];
+const CACHEABLE_FILES = ["Seagull Illegal ver.0_1_3.wasm","Seagull Illegal ver.0_1_3.pck","Seagull Illegal ver.0_1_3.side.wasm"];
 const FULL_CACHE = CACHED_FILES.concat(CACHEABLE_FILES);
 
 self.addEventListener('install', (event) => {
